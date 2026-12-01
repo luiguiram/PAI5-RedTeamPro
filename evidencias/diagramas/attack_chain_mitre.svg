@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#991b1b"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="420" fill="#ffffff"/>
+  <text x="490" y="28" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0f172a">Cadena de Ataque End-to-End (NIST SP 800-115 + MITRE ATT&amp;CK)</text>
+  <text x="490" y="47" text-anchor="middle" font-size="11" fill="#475569">Trazabilidad completa desde descubrimiento en caja negra hasta escalada de privilegios a root</text>
+
+  <!-- Phase 1 -->
+  <rect x="20" y="70" width="175" height="250" rx="8" fill="#f8fafc" stroke="#1e40af" stroke-width="2"/>
+  <rect x="20" y="70" width="175" height="36" rx="8" fill="#1e40af"/>
+  <text x="107" y="93" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">1. Reconocimiento</text>
+  <text x="32" y="125" font-size="10" font-weight="bold" fill="#1e3a8a">NIST 800-115: Discovery</text>
+  <text x="32" y="145" font-size="9.5" fill="#334155">• Nmap -p- -sV -sC -O</text>
+  <text x="32" y="161" font-size="9.5" fill="#334155">• Banner grabbing (FTP/HTTP)</text>
+  <text x="32" y="177" font-size="9.5" fill="#334155">• Enumeración SMB / RPC</text>
+  <rect x="30" y="198" width="155" height="44" rx="5" fill="#dbeafe"/>
+  <text x="107" y="216" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">MITRE ATT&amp;CK</text>
+  <text x="107" y="232" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#1e40af">TA0043 · T1595.002</text>
+  <text x="107" y="270" text-anchor="middle" font-size="9.5" fill="#475569">Active Scanning:</text>
+  <text x="107" y="284" text-anchor="middle" font-size="9.5" fill="#475569">Vulnerability Scanning</text>
+  <text x="107" y="305" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#1e40af">T1046 Network Discovery</text>
+
+  <line x1="195" y1="195" x2="213" y2="195" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Phase 2 -->
+  <rect x="215" y="70" width="175" height="250" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+  <rect x="215" y="70" width="175" height="36" rx="8" fill="#0f766e"/>
+  <text x="302" y="93" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">2. Análisis Vulns</text>
+  <text x="227" y="125" font-size="10" font-weight="bold" fill="#134e4a">Correlación CVE / CVSS</text>
+  <text x="227" y="145" font-size="9.5" fill="#334155">• Nmap NSE --script vuln</text>
+  <text x="227" y="161" font-size="9.5" fill="#334155">• Nikto web scanner</text>
+  <text x="227" y="177" font-size="9.5" fill="#334155">• SearchSploit / NVD</text>
+  <rect x="225" y="198" width="155" height="44" rx="5" fill="#ccfbf1"/>
+  <text x="302" y="216" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#134e4a">MITRE ATT&amp;CK</text>
+  <text x="302" y="232" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#0f766e">T1592 · T1595.002</text>
+  <text x="302" y="268" text-anchor="middle" font-size="9.5" fill="#475569">4 Vectores Priorizados:</text>
+  <text x="302" y="284" text-anchor="middle" font-size="9" fill="#334155">DistCC · Samba · vsftpd · PHP</text>
+  <text x="302" y="302" text-anchor="middle" font-size="9" fill="#334155">CWE / CVSS v2 &amp; v3 / KEV</text>
+
+  <line x1="390" y1="195" x2="408" y2="195" stroke="#991b1b" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <!-- Phase 3 -->
+  <rect x="410" y="70" width="175" height="250" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="2"/>
+  <rect x="410" y="70" width="175" height="36" rx="8" fill="#991b1b"/>
+  <text x="497" y="93" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">3. Acceso Inicial</text>
+  <text x="422" y="125" font-size="10" font-weight="bold" fill="#7f1d1d">Explotación Remota (RCE)</text>
+  <text x="422" y="145" font-size="9.5" fill="#334155">• V1: DistCC (CVE-2004-2687)</text>
+  <text x="422" y="161" font-size="9.5" fill="#7f1d1d" font-weight="bold">  -&gt; Shell uid=1(daemon)</text>
+  <text x="422" y="177" font-size="9.5" fill="#334155">• V3/V4: Samba &amp; vsftpd/PHP</text>
+  <rect x="420" y="198" width="155" height="44" rx="5" fill="#fee2e2"/>
+  <text x="497" y="216" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7f1d1d">MITRE ATT&amp;CK</text>
+  <text x="497" y="232" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#991b1b">TA0001 · T1190 / T1210</text>
+  <text x="497" y="268" text-anchor="middle" font-size="9.5" fill="#475569">Ejecución de comandos</text>
+  <text x="497" y="284" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#991b1b">TA0002 · T1059.004</text>
+  <text x="497" y="302" text-anchor="middle" font-size="9" fill="#475569">Unix Shell sin credenciales</text>
+
+  <line x1="585" y1="195" x2="603" y2="195" stroke="#991b1b" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <!-- Phase 4 -->
+  <rect x="605" y="70" width="175" height="250" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <rect x="605" y="70" width="175" height="36" rx="8" fill="#b45309"/>
+  <text x="692" y="93" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">4. Escalada Privilegios</text>
+  <text x="617" y="125" font-size="10" font-weight="bold" fill="#78350f">daemon (uid=1) -&gt; root (0)</text>
+  <text x="617" y="145" font-size="9.5" fill="#334155">• Enumeración SUID (-perm -4000)</text>
+  <text x="617" y="161" font-size="9.5" fill="#334155">• Abuso de binario SUID</text>
+  <text x="617" y="177" font-size="9.5" fill="#78350f" font-weight="bold">  -&gt; Shell euid=0(root)</text>
+  <rect x="615" y="198" width="155" height="44" rx="5" fill="#fef3c7"/>
+  <text x="692" y="216" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#78350f">MITRE ATT&amp;CK</text>
+  <text x="692" y="232" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#b45309">TA0004 · T1548.001</text>
+  <text x="692" y="268" text-anchor="middle" font-size="9.5" fill="#475569">Abuse Elevation Control:</text>
+  <text x="692" y="284" text-anchor="middle" font-size="9.5" fill="#475569">Setuid and Setgid</text>
+  <text x="692" y="302" text-anchor="middle" font-size="9" font-family="DejaVu Sans Mono, monospace" fill="#b45309">CWE-250 / CWE-732</text>
+
+  <line x1="780" y1="195" x2="798" y2="195" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Phase 5 -->
+  <rect x="800" y="70" width="160" height="250" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <rect x="800" y="70" width="160" height="36" rx="8" fill="#334155"/>
+  <text x="880" y="93" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">5. Post-Explotación</text>
+  <text x="812" y="125" font-size="10" font-weight="bold" fill="#0f172a">Evaluación de Alcance</text>
+  <text x="812" y="145" font-size="9.5" fill="#334155">• Control total del host</text>
+  <text x="812" y="161" font-size="9.5" fill="#334155">• Acceso a ficheros críticos</text>
+  <text x="812" y="177" font-size="9.5" fill="#334155">• Evidencias redactadas</text>
+  <rect x="810" y="198" width="140" height="44" rx="5" fill="#e2e8f0"/>
+  <text x="880" y="216" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">MITRE ATT&amp;CK</text>
+  <text x="880" y="232" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#334155">TA0007 · T1082 / T1083</text>
+  <text x="880" y="268" text-anchor="middle" font-size="9.5" fill="#475569">T1005 Local Data</text>
+  <text x="880" y="284" text-anchor="middle" font-size="9.5" fill="#475569">(Sanitizado / Redactado)</text>
+  <text x="880" y="302" text-anchor="middle" font-size="9" font-weight="bold" fill="#166534">Informe + Mitigación</text>
+
+  <!-- Footer bar -->
+  <rect x="20" y="340" width="940" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="490" y="364" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">NIST SP 800-115: Planificación (Entorno Aislado) -&gt; Ejecución (Descubrimiento + Ataque) -&gt; Post-Ejecución (Informe y Remediación)</text>
+  <text x="490" y="384" text-anchor="middle" font-size="10" fill="#475569">Todas las pruebas ejecutadas sin credenciales previas sobre el laboratorio privado 172.28.0.0/24 con cero salidas a red externa.</text>
+</svg>

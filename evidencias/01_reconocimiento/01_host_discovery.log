@@ -1,0 +1,6 @@
+=== [1] Descubrimiento de host (ICMP / ARP / Ping Scan) ===
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-01 08:59 +0000
+Nmap scan report for pai5-target.redteam_isolated_net (172.28.0.10)
+Host is up (0.000029s latency).
+MAC Address: 5E:A1:30:01:6C:EA (Unknown)
+Nmap done: 1 IP address (1 host up) scanned in 0.06 seconds

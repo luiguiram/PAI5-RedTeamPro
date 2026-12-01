@@ -1,0 +1,32 @@
+FROM kalilinux/kali-rolling
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+      nmap \
+      metasploit-framework \
+      nikto \
+      exploitdb \
+      hydra \
+      curl \
+      netcat-openbsd \
+      smbclient \
+      ftp \
+      openssh-client \
+      python3 \
+      iputils-ping \
+      dnsutils \
+      procps \
+      net-tools \
+      iproute2 \
+      rpcbind \
+      nfs-common \
+      ca-certificates && \
+    python3 -c 'import os; os.removexattr("/usr/lib/nmap/nmap", "security.capability")' 2>/dev/null || true && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+CMD ["sleep", "infinity"]
