@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.991 scan initiated Mon Dec  7 14:53:02 2026 as: /usr/lib/nmap/nmap -sV -&#45;script vuln -p 21,22,23,25,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6667,8009,8180 -oN /workspace/evidencias/02_vulnerabilidades/01_nmap_vuln.log -oX /workspace/evidencias/02_vulnerabilidades/nmap_vuln.xml 172.28.0.10 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sV -&#45;script vuln -p 21,22,23,25,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6667,8009,8180 -oN /workspace/evidencias/02_vulnerabilidades/01_nmap_vuln.log -oX /workspace/evidencias/02_vulnerabilidades/nmap_vuln.xml 172.28.0.10" start="1796655182" startstr="Mon Dec  7 14:53:02 2026" version="7.991" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="22" services="21-23,25,80,111,139,445,512-514,1099,1524,2049,2121,3306,3632,5432,5900,6667,8009,8180"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.28.0.10" addrtype="ipv4"/>
+<address addr="E2:96:54:4F:09:6B" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1796655184" endtime="1796655651"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.28.0.10" addrtype="ipv4"/>
+<address addr="E2:96:54:4F:09:6B" addrtype="mac"/>
+<hostnames>
+<hostname name="pai5-target.redteam_isolated_net" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="21"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ftp" product="vsftpd" version="2.3.4" ostype="Unix" method="probed" conf="10"><cpe>cpe:/a:vsftpd:vsftpd:2.3.4</cpe></service><script id="ftp-vsftpd-backdoor" output="&#xa;  VULNERABLE:&#xa;  vsFTPd version 2.3.4 backdoor&#xa;    State: VULNERABLE (Exploitable)&#xa;    IDs:  BID:48539  CVE:CVE-2011-2523&#xa;      vsFTPd version 2.3.4 backdoor, this was reported on 2011-07-04.&#xa;    Disclosure date: 2011-07-03&#xa;    Exploit results:&#xa;      Shell command: id&#xa;      Results: uid=0(root) gid=0(root)&#xa;    References:&#xa;      https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/ftp/vsftpd_234_backdoor.rb&#xa;      https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2523&#xa;      http://scarybeastsecurity.blogspot.com/2011/07/alert-vsftpd-download-backdoored.html&#xa;      https://www.securityfocus.com/bid/48539&#xa;"><table key="CVE-2011-2523">
+<elem key="title">vsFTPd version 2.3.4 backdoor</elem>
+<elem key="state">VULNERABLE (Exploitable)</elem>
+<table key="ids">
+<elem>BID:48539</elem>
+<elem>CVE:CVE-2011-2523</elem>
+</table>
+<table key="description">
+<elem>vsFTPd version 2.3.4 backdoor, this was reported on 2011-07-04.</elem>
+</table>
+<table key="dates">
+<table key="disclosure">
+<elem key="day">03</elem>
+<elem key="month">07</elem>
+<elem key="year">2011</elem>
+</table>
+</table>
+<elem key="disclosure">2011-07-03</elem>
+<table key="exploit_results">
+<elem>Shell command: id</elem>
+<elem>Results: uid=0(root) gid=0(root)</elem>
+</table>
+<table key="refs">
+<elem>https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/ftp/vsftpd_234_backdoor.rb</elem>
+<elem>https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2523</elem>
+<elem>http://scarybeastsecurity.blogspot.com/2011/07/alert-vsftpd-download-backdoored.html</elem>
+<elem>https://www.securityfocus.com/bid/48539</elem>
+</table>
+</table>
+</script></port>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="4.7p1 Debian 8ubuntu1" extrainfo="protocol 2.0" ostype="Linux" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:4.7p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service></port>
+<port protocol="tcp" portid="23"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="telnet" product="Linux telnetd" ostype="Linux" method="probed" conf="10"><cpe>cpe:/o:linux:linux_kernel</cpe></service></port>
+<port protocol="tcp" portid="25"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="smtp" product="Postfix smtpd" hostname=" metasploitable.localdomain" method="probed" conf="10"><cpe>cpe:/a:postfix:postfix</cpe></service><script id="ssl-dh-params" output="&#xa;  VULNERABLE:&#xa;  Anonymous Diffie-Hellman Key Exchange MitM Vulnerability&#xa;    State: VULNERABLE&#xa;      Transport Layer Security (TLS) services that use anonymous&#xa;      Diffie-Hellman key exchange only provide protection against passive&#xa;      eavesdropping, and are vulnerable to active man-in-the-middle attacks&#xa;      which could completely compromise the confidentiality and integrity&#xa;      of any data exchanged over the resulting session.&#xa;    Check results:&#xa;      ANONYMOUS DH GROUP 1&#xa;            Cipher Suite: TLS_DH_anon_WITH_3DES_EDE_CBC_SHA&#xa;            Modulus Type: Safe prime&#xa;            Modulus Source: postfix builtin&#xa;            Modulus Length: 1024&#xa;            Generator Length: 8&#xa;            Public Key Length: 1024&#xa;    References:&#xa;      https://www.ietf.org/rfc/rfc2246.txt&#xa;  &#xa;  Transport Layer Security (TLS) Protocol DHE_EXPORT Ciphers Downgrade MitM (Logjam)&#xa;    State: VULNERABLE&#xa;    IDs:  BID:74733  CVE:CVE-2015-4000&#xa;      The Transport Layer Security (TLS) protocol contains a flaw that is&#xa;      triggered when handling Diffie-Hellman key exchanges defined with&#xa;      the DHE_EXPORT cipher. This may allow a man-in-the-middle attacker&#xa;      to downgrade the security of a TLS session to 512-bit export-grade&#xa;      cryptography, which is significantly weaker, allowing the attacker&#xa;      to more easily break the encryption and monitor or tamper with&#xa;      the encrypted stream.&#xa;    Disclosure date: 2015-5-19&#xa;    Check results:&#xa;      EXPORT-GRADE DH GROUP 1&#xa;            Cipher Suite: TLS_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA&#xa;            Modulus Type: Safe prime&#xa;            Modulus Source: Unknown/Custom-generated&#xa;            Modulus Length: 512&#xa;            Generator Length: 8&#xa;            Public Key Length: 512&#xa;    References:&#xa;      https://www.securityfocus.com/bid/74733&#xa;      https://weakdh.org&#xa;      https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-4000&#xa;  &#xa;  Diffie-Hellman Key Exchange Insufficient Group Strength&#xa;    State: VULNERABLE&#xa;      Transport Layer Security (TLS) services that use Diffie-Hellman groups&#xa;      of insufficient strength, especially those using one of a few commonly&#xa;      shared groups, may be susceptible to passive eavesdropping attacks.&#xa;    Check results:&#xa;      WEAK DH GROUP 1&#xa;            Cipher Suite: TLS_DHE_RSA_WITH_DES_CBC_SHA&#xa;            Modulus Type: Safe prime&#xa;            Modulus Source: postfix builtin&#xa;            Modulus Length: 1024&#xa;            Generator Length: 8&#xa;            Public Key Length: 1024&#xa;    References:&#xa;      https://weakdh.org&#xa;"><table key="NMAP-38">
+<elem key="title">Anonymous Diffie-Hellman Key Exchange MitM Vulnerability</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="description">
+<elem>Transport Layer Security (TLS) services that use anonymous&#xa;Diffie-Hellman key exchange only provide protection against passive&#xa;eavesdropping, and are vulnerable to active man-in-the-middle attacks&#xa;which could completely compromise the confidentiality and integrity&#xa;of any data exchanged over the resulting session.</elem>
+</table>
+<table key="check_results">
+<elem>ANONYMOUS DH GROUP 1&#xa;      Cipher Suite: TLS_DH_anon_WITH_3DES_EDE_CBC_SHA&#xa;      Modulus Type: Safe prime&#xa;      Modulus Source: postfix builtin&#xa;      Modulus Length: 1024&#xa;      Generator Length: 8&#xa;      Public Key Length: 1024</elem>
+</table>
+<table key="refs">
+<elem>https://www.ietf.org/rfc/rfc2246.txt</elem>
+</table>
+</table>
+<table key="CVE-2015-4000">
+<elem key="title">Transport Layer Security (TLS) Protocol DHE_EXPORT Ciphers Downgrade MitM (Logjam)</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="ids">
+<elem>BID:74733</elem>
+<elem>CVE:CVE-2015-4000</elem>
+</table>
+<table key="description">
+<elem>The Transport Layer Security (TLS) protocol contains a flaw that is&#xa;triggered when handling Diffie-Hellman key exchanges defined with&#xa;the DHE_EXPORT cipher. This may allow a man-in-the-middle attacker&#xa;to downgrade the security of a TLS session to 512-bit export-grade&#xa;cryptography, which is significantly weaker, allowing the attacker&#xa;to more easily break the encryption and monitor or tamper with&#xa;the encrypted stream.</elem>
+</table>
+<table key="dates">
+<table key="disclosure">
+<elem key="day">19</elem>
+<elem key="month">5</elem>
+<elem key="year">2015</elem>
+</table>
+</table>
+<elem key="disclosure">2015-5-19</elem>
+<table key="check_results">
+<elem>EXPORT-GRADE DH GROUP 1&#xa;      Cipher Suite: TLS_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA&#xa;      Modulus Type: Safe prime&#xa;      Modulus Source: Unknown/Custom-generated&#xa;      Modulus Length: 512&#xa;      Generator Length: 8&#xa;      Public Key Length: 512</elem>
+</table>
+<table key="refs">
+<elem>https://www.securityfocus.com/bid/74733</elem>
+<elem>https://weakdh.org</elem>
+<elem>https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-4000</elem>
+</table>
+</table>
+<table key="NMAP-39">
+<elem key="title">Diffie-Hellman Key Exchange Insufficient Group Strength</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="description">
+<elem>Transport Layer Security (TLS) services that use Diffie-Hellman groups&#xa;of insufficient strength, especially those using one of a few commonly&#xa;shared groups, may be susceptible to passive eavesdropping attacks.</elem>
+</table>
+<table key="check_results">
+<elem>WEAK DH GROUP 1&#xa;      Cipher Suite: TLS_DHE_RSA_WITH_DES_CBC_SHA&#xa;      Modulus Type: Safe prime&#xa;      Modulus Source: postfix builtin&#xa;      Modulus Length: 1024&#xa;      Generator Length: 8&#xa;      Public Key Length: 1024</elem>
+</table>
+<table key="refs">
+<elem>https://weakdh.org</elem>
+</table>
+</table>
+</script><script id="ssl-poodle" output="&#xa;  VULNERABLE:&#xa;  SSL POODLE information leak&#xa;    State: VULNERABLE&#xa;    IDs:  BID:70574  CVE:CVE-2014-3566&#xa;          The SSL protocol 3.0, as used in OpenSSL through 1.0.1i and other&#xa;          products, uses nondeterministic CBC padding, which makes it easier&#xa;          for man-in-the-middle attackers to obtain cleartext data via a&#xa;          padding-oracle attack, aka the &quot;POODLE&quot; issue.&#xa;    Disclosure date: 2014-10-14&#xa;    Check results:&#xa;      TLS_RSA_WITH_AES_128_CBC_SHA&#xa;    References:&#xa;      https://www.securityfocus.com/bid/70574&#xa;      https://www.imperialviolet.org/2014/10/14/poodle.html&#xa;      https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-3566&#xa;      https://www.openssl.org/~bodo/ssl-poodle.pdf&#xa;"><table key="CVE-2014-3566">
+<elem key="title">SSL POODLE information leak</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="ids">
+<elem>BID:70574</elem>
+<elem>CVE:CVE-2014-3566</elem>
+</table>
+<table key="description">
+<elem>    The SSL protocol 3.0, as used in OpenSSL through 1.0.1i and other&#xa;    products, uses nondeterministic CBC padding, which makes it easier&#xa;    for man-in-the-middle attackers to obtain cleartext data via a&#xa;    padding-oracle attack, aka the &quot;POODLE&quot; issue.</elem>
+</table>
+<table key="dates">
+<table key="disclosure">
+<elem key="day">14</elem>
+<elem key="month">10</elem>
+<elem key="year">2014</elem>
+</table>
+</table>
+<elem key="disclosure">2014-10-14</elem>
+<table key="check_results">
+<elem>TLS_RSA_WITH_AES_128_CBC_SHA</elem>
+</table>
+<table key="refs">
+<elem>https://www.securityfocus.com/bid/70574</elem>
+<elem>https://www.imperialviolet.org/2014/10/14/poodle.html</elem>
+<elem>https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-3566</elem>
+<elem>https://www.openssl.org/~bodo/ssl-poodle.pdf</elem>
+</table>
+</table>
+</script><script id="smtp-vuln-cve2010-4344" output="&#xa;  The SMTP server is not Exim: NOT VULNERABLE&#xa;"/><script id="sslv2-drown" output="ERROR: Script execution failed (use -d to debug)"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="Apache httpd" version="2.2.8" extrainfo="(Ubuntu) DAV/2" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.2.8</cpe></service><script id="http-csrf" output="&#xa;Spidering limited to: maxdepth=3; maxpagecount=20; withinhost=pai5-target.redteam_isolated_net&#xa;  Found the following possible CSRF vulnerabilities: &#xa;    &#xa;    Path: http://pai5-target.redteam_isolated_net:80/twiki/TWikiDocumentation.html&#xa;    Form id: &#xa;    Form action: http://TWiki.org/cgi-bin/passwd/TWiki/WebHome&#xa;    &#xa;    Path: http://pai5-target.redteam_isolated_net:80/twiki/TWikiDocumentation.html&#xa;    Form id: &#xa;    Form action: http://TWiki.org/cgi-bin/passwd/Main/WebHome&#xa;    &#xa;    Path: http://pai5-target.redteam_isolated_net:80/twiki/TWikiDocumentation.html&#xa;    Form id: &#xa;    Form action: http://TWiki.org/cgi-bin/edit/TWiki/&#xa;    &#xa;    Path: http://pai5-target.redteam_isolated_net:80/twiki/TWikiDocumentation.html&#xa;    Form id: &#xa;    Form action: http://TWiki.org/cgi-bin/view/TWiki/TWikiSkins&#xa;    &#xa;    Path: http://pai5-target.redteam_isolated_net:80/twiki/TWikiDocumentation.html&#xa;    Form id: &#xa;    Form action: http://TWiki.org/cgi-bin/manage/TWiki/ManagingWebs&#xa;    &#xa;    Path: http://pai5-target.redteam_isolated_net:80/mutillidae/index.php?page=login.php&#xa;    Form id: idloginform&#xa;    Form action: index.php?page=login.php&#xa;"/><script id="http-enum" output="&#xa;  /tikiwiki/: Tikiwiki&#xa;  /test/: Test page&#xa;  /phpinfo.php: Possible information file&#xa;  /phpMyAdmin/: phpMyAdmin&#xa;  /doc/: Potentially interesting directory w/ listing on &apos;apache/2.2.8 (ubuntu) dav/2&apos;&#xa;  /icons/: Potentially interesting folder w/ directory listing&#xa;  /index/: Potentially interesting folder&#xa;"/><script id="http-stored-xss" output="Couldn&apos;t find any stored XSS vulnerabilities."/><script id="http-fileupload-exploiter" output="&#xa;  &#xa;    Couldn&apos;t find a file-type field."><table>
+<elem>Couldn&apos;t find a file-type field.</elem>
+</table>
+</script><script id="http-dombased-xss" output="Couldn&apos;t find any DOM based XSS."/><script id="http-sql-injection" output="ERROR: Script execution failed (use -d to debug)"/><script id="http-server-header" output="Apache/2.2.8 (Ubuntu) DAV/2"><elem>Apache/2.2.8 (Ubuntu) DAV/2</elem>
+</script><script id="http-trace" output="TRACE is enabled"/><script id="http-vuln-cve2017-1001000" output="ERROR: Script execution failed (use -d to debug)"/></port>
+<port protocol="tcp" portid="111"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="rpcbind" version="2" extrainfo="RPC #100000" method="probed" conf="10"/><script id="rpcinfo" output="&#xa;  program version    port/proto  service&#xa;  100000  2            111/tcp   rpcbind&#xa;  100003  2,3,4       2049/tcp   nfs&#xa;  100003  2,3,4       2049/udp   nfs&#xa;  100005  1,2,3      50419/tcp   mountd&#xa;  100005  1,2,3      58275/udp   mountd&#xa;  100021  1,3,4      33414/tcp   nlockmgr&#xa;  100021  1,3,4      58022/udp   nlockmgr&#xa;  100024  1          42939/tcp   status&#xa;  100024  1          49024/udp   status&#xa;"><table key="100003">
+<table key="tcp">
+<table key="version">
+<elem>2</elem>
+<elem>3</elem>
+<elem>4</elem>
+</table>
+<elem key="port">2049</elem>
+</table>
+<table key="udp">
+<table key="version">
+<elem>2</elem>
+<elem>3</elem>
+<elem>4</elem>
+</table>
+<elem key="port">2049</elem>
+</table>
+</table>
+<table key="100021">
+<table key="tcp">
+<table key="version">
+<elem>1</elem>
+<elem>3</elem>
+<elem>4</elem>
+</table>
+<elem key="port">33414</elem>
+</table>
+<table key="udp">
+<table key="version">
+<elem>1</elem>
+<elem>3</elem>
+<elem>4</elem>
+</table>
+<elem key="port">58022</elem>
+</table>
+</table>
+<table key="100000">
+<table key="tcp">
+<table key="version">
+<elem>2</elem>
+</table>
+<elem key="port">111</elem>
+</table>
+</table>
+<table key="100005">
+<table key="tcp">
+<table key="version">
+<elem>1</elem>
+<elem>2</elem>
+<elem>3</elem>
+</table>
+<elem key="port">50419</elem>
+</table>
+<table key="udp">
+<table key="version">
+<elem>1</elem>
+<elem>2</elem>
+<elem>3</elem>
+</table>
+<elem key="port">58275</elem>
+</table>
+</table>
+<table key="100024">
+<table key="tcp">
+<table key="version">
+<elem>1</elem>
+</table>
+<elem key="port">42939</elem>
+</table>
+<table key="udp">
+<table key="version">
+<elem>1</elem>
+</table>
+<elem key="port">49024</elem>
+</table>
+</table>
+</script></port>
+<port protocol="tcp" portid="139"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="netbios-ssn" product="Samba smbd" version="3.X - 4.X" extrainfo="workgroup: WORKGROUP" method="probed" conf="10"><cpe>cpe:/a:samba:samba</cpe></service></port>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="netbios-ssn" product="Samba smbd" version="3.X - 4.X" extrainfo="workgroup: WORKGROUP" method="probed" conf="10"><cpe>cpe:/a:samba:samba</cpe></service></port>
+<port protocol="tcp" portid="512"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="exec" method="table" conf="3"/></port>
+<port protocol="tcp" portid="513"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="login" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="514"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="tcpwrapped" method="probed" conf="8"/></port>
+<port protocol="tcp" portid="1099"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="java-rmi" product="GNU Classpath grmiregistry" method="probed" conf="10"/><script id="rmi-vuln-classloader" output="&#xa;  VULNERABLE:&#xa;  RMI registry default configuration remote code execution vulnerability&#xa;    State: VULNERABLE&#xa;      Default configuration of RMI registry allows loading classes from remote URLs which can lead to remote code execution.&#xa;      &#xa;    References:&#xa;      https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/misc/java_rmi_server.rb&#xa;"><table key="NMAP-10">
+<elem key="title">RMI registry default configuration remote code execution vulnerability</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="description">
+<elem>Default configuration of RMI registry allows loading classes from remote URLs which can lead to remote code execution.&#xa;</elem>
+</table>
+<table key="exploit_results">
+</table>
+<table key="refs">
+<elem>https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/misc/java_rmi_server.rb</elem>
+</table>
+</table>
+</script></port>
+<port protocol="tcp" portid="1524"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ingreslock" servicefp="SF-Port1524-TCP:V=7.991%I=7%D=12/7%Time=6B16C856%P=x86_64-pc-linux-gnu%r(NULL,2E,&quot;\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20&quot;)%r(GenericLines,EA,&quot;\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20&quot;)%r(GetRequest,4F1,&quot;\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20GET\x20/\x20HTTP/1\.0\n&lt;HTML&gt;\n&lt;HEAD&gt;\n&lt;TITLE&gt;Directory\x20/&lt;/TITLE&gt;\n&lt;BASE\x20HREF=\&quot;file:/\&quot;&gt;\n&lt;/HEAD&gt;\n&lt;BODY&gt;\n&lt;H1&gt;Directory\x20listing\x20of\x20/&lt;/H1&gt;\n&lt;UL&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;\./\&quot;&gt;\./&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;\.\./\&quot;&gt;\.\./&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;\.dockerenv\&quot;&gt;\.dockerenv&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;bin/\&quot;&gt;bin/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;boot/\&quot;&gt;boot/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;cdrom/\&quot;&gt;cdrom/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;core\&quot;&gt;core&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;dev/\&quot;&gt;dev/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;etc/\&quot;&gt;etc/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;home/\&quot;&gt;home/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;initrd/\&quot;&gt;initrd/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;initrd\.img\&quot;&gt;initrd\.img&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;lib/\&quot;&gt;lib/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;lost%2Bfound/\&quot;&gt;lost\+found/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;media/\&quot;&gt;media/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;mnt/\&quot;&gt;mnt/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;nohup\.out\&quot;&gt;nohup\.out&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;opt/\&quot;&gt;opt/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;proc/\&quot;&gt;proc/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;root/\&quot;&gt;root/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;sbin/\&quot;&gt;sbin/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;srv/\&quot;&gt;srv/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;sys/\&quot;&gt;sys/&lt;/A&gt;\n&lt;LI&gt;&lt;A\x20HREF=\&quot;&quot;)%r(HTTPOptions,11D,&quot;\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20OPTIONS\x20/\x20HTTP/1\.0\nbash:\x20OPTIONS:\x20command\x20not\x20found\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20&quot;)%r(RTSPRequest,11D,&quot;\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20OPTIONS\x20/\x20RTSP/1\.0\nbash:\x20OPTIONS:\x20command\x20not\x20found\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20&quot;);" method="table" conf="3"/><script id="fingerprint-strings" output="&#xa;  GenericLines: &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/#&#xa;  GetRequest: &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# GET / HTTP/1.0&#xa;    &lt;HTML&gt;&#xa;    &lt;HEAD&gt;&#xa;    &lt;TITLE&gt;Directory /&lt;/TITLE&gt;&#xa;    &lt;BASE HREF=&quot;file:/&quot;&gt;&#xa;    &lt;/HEAD&gt;&#xa;    &lt;BODY&gt;&#xa;    &lt;H1&gt;Directory listing of /&lt;/H1&gt;&#xa;    &lt;UL&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;./&quot;&gt;./&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;../&quot;&gt;../&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;.dockerenv&quot;&gt;.dockerenv&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;bin/&quot;&gt;bin/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;boot/&quot;&gt;boot/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;cdrom/&quot;&gt;cdrom/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;core&quot;&gt;core&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;dev/&quot;&gt;dev/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;etc/&quot;&gt;etc/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;home/&quot;&gt;home/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;initrd/&quot;&gt;initrd/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;initrd.img&quot;&gt;initrd.img&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;lib/&quot;&gt;lib/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;lost%2Bfound/&quot;&gt;lost+found/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;media/&quot;&gt;media/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;mnt/&quot;&gt;mnt/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;nohup.out&quot;&gt;nohup.out&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;opt/&quot;&gt;opt/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;proc/&quot;&gt;proc/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;root/&quot;&gt;root/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;sbin/&quot;&gt;sbin/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;srv/&quot;&gt;srv/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;sys/&quot;&gt;sys/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;&#xa;  HTTPOptions: &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# OPTIONS / HTTP/1.0&#xa;    bash: OPTIONS: command not found&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/#&#xa;  NULL: &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/#&#xa;  RTSPRequest: &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# OPTIONS / RTSP/1.0&#xa;    bash: OPTIONS: command not found&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/#"><elem key="GenericLines">&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/#</elem>
+<elem key="GetRequest">&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# GET / HTTP/1.0&#xa;    &lt;HTML&gt;&#xa;    &lt;HEAD&gt;&#xa;    &lt;TITLE&gt;Directory /&lt;/TITLE&gt;&#xa;    &lt;BASE HREF=&quot;file:/&quot;&gt;&#xa;    &lt;/HEAD&gt;&#xa;    &lt;BODY&gt;&#xa;    &lt;H1&gt;Directory listing of /&lt;/H1&gt;&#xa;    &lt;UL&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;./&quot;&gt;./&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;../&quot;&gt;../&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;.dockerenv&quot;&gt;.dockerenv&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;bin/&quot;&gt;bin/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;boot/&quot;&gt;boot/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;cdrom/&quot;&gt;cdrom/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;core&quot;&gt;core&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;dev/&quot;&gt;dev/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;etc/&quot;&gt;etc/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;home/&quot;&gt;home/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;initrd/&quot;&gt;initrd/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;initrd.img&quot;&gt;initrd.img&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;lib/&quot;&gt;lib/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;lost%2Bfound/&quot;&gt;lost+found/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;media/&quot;&gt;media/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;mnt/&quot;&gt;mnt/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;nohup.out&quot;&gt;nohup.out&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;opt/&quot;&gt;opt/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;proc/&quot;&gt;proc/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;root/&quot;&gt;root/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;sbin/&quot;&gt;sbin/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;srv/&quot;&gt;srv/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;sys/&quot;&gt;sys/&lt;/A&gt;&#xa;    &lt;LI&gt;&lt;A HREF=&quot;</elem>
+<elem key="HTTPOptions">&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# OPTIONS / HTTP/1.0&#xa;    bash: OPTIONS: command not found&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/#</elem>
+<elem key="NULL">&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/#</elem>
+<elem key="RTSPRequest">&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# OPTIONS / RTSP/1.0&#xa;    bash: OPTIONS: command not found&#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/# &#xa;    ]0;@metasploitable: /&#xa;    root@metasploitable:/#</elem>
+</script></port>
+<port protocol="tcp" portid="2049"><state state="closed" reason="reset" reason_ttl="64"/><service name="nfs" method="table" conf="3"/></port>
+<port protocol="tcp" portid="2121"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ftp" product="ProFTPD" version="1.3.1" ostype="Unix" method="probed" conf="10"><cpe>cpe:/a:proftpd:proftpd:1.3.1</cpe></service></port>
+<port protocol="tcp" portid="3306"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="mysql" product="MySQL" version="5.0.51a-3ubuntu5" method="probed" conf="10"><cpe>cpe:/a:mysql:mysql:5.0.51a-3ubuntu5</cpe></service><script id="ssl-ccs-injection" output="No reply from server (TIMEOUT)"/></port>
+<port protocol="tcp" portid="3632"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="distccd" product="distccd" version="v1" extrainfo="(GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4)" method="probed" conf="10"/><script id="distcc-cve2004-2687" output="&#xa;  VULNERABLE:&#xa;  distcc Daemon Command Execution&#xa;    State: VULNERABLE (Exploitable)&#xa;    IDs:  CVE:CVE-2004-2687&#xa;    Risk factor: High  CVSSv2: 9.3 (HIGH) (AV:N/AC:M/Au:N/C:C/I:C/A:C)&#xa;      Allows executing of arbitrary commands on systems running distccd 3.1 and&#xa;      earlier. The vulnerability is the consequence of weak service configuration.&#xa;      &#xa;    Disclosure date: 2002-02-01&#xa;    Extra information:&#xa;      &#xa;    uid=1(daemon) gid=1(daemon) groups=1(daemon)&#xa;  &#xa;    References:&#xa;      https://nvd.nist.gov/vuln/detail/CVE-2004-2687&#xa;      https://distcc.github.io/security.html&#xa;      https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2004-2687&#xa;"><table key="CVE-2004-2687">
+<elem key="title">distcc Daemon Command Execution</elem>
+<elem key="state">VULNERABLE (Exploitable)</elem>
+<table key="ids">
+<elem>CVE:CVE-2004-2687</elem>
+</table>
+<table key="scores">
+<elem key="CVSSv2">9.3 (HIGH) (AV:N/AC:M/Au:N/C:C/I:C/A:C)</elem>
+</table>
+<table key="description">
+<elem>Allows executing of arbitrary commands on systems running distccd 3.1 and&#xa;earlier. The vulnerability is the consequence of weak service configuration.&#xa;</elem>
+</table>
+<table key="dates">
+<table key="disclosure">
+<elem key="day">01</elem>
+<elem key="month">02</elem>
+<elem key="year">2002</elem>
+</table>
+</table>
+<elem key="disclosure">2002-02-01</elem>
+<table key="exploit_results">
+</table>
+<table key="extra_info">
+<elem>&#xa;  uid=1(daemon) gid=1(daemon) groups=1(daemon)&#xa;</elem>
+</table>
+<table key="refs">
+<elem>https://nvd.nist.gov/vuln/detail/CVE-2004-2687</elem>
+<elem>https://distcc.github.io/security.html</elem>
+<elem>https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2004-2687</elem>
+</table>
+</table>
+</script></port>
+<port protocol="tcp" portid="5432"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="postgresql" product="PostgreSQL DB" version="8.3.0 - 8.3.7" method="probed" conf="10"><cpe>cpe:/a:postgresql:postgresql:8.3</cpe></service><script id="ssl-ccs-injection" output="&#xa;  VULNERABLE:&#xa;  SSL/TLS MITM vulnerability (CCS Injection)&#xa;    State: VULNERABLE&#xa;    Risk factor: High&#xa;      OpenSSL before 0.9.8za, 1.0.0 before 1.0.0m, and 1.0.1 before 1.0.1h&#xa;      does not properly restrict processing of ChangeCipherSpec messages,&#xa;      which allows man-in-the-middle attackers to trigger use of a zero&#xa;      length master key in certain OpenSSL-to-OpenSSL communications, and&#xa;      consequently hijack sessions or obtain sensitive information, via&#xa;      a crafted TLS handshake, aka the &quot;CCS Injection&quot; vulnerability.&#xa;          &#xa;    References:&#xa;      http://www.cvedetails.com/cve/2014-0224&#xa;      http://www.openssl.org/news/secadv_20140605.txt&#xa;      https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-0224&#xa;"><table key="NMAP-21">
+<elem key="title">SSL/TLS MITM vulnerability (CCS Injection)</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="description">
+<elem>OpenSSL before 0.9.8za, 1.0.0 before 1.0.0m, and 1.0.1 before 1.0.1h&#xa;does not properly restrict processing of ChangeCipherSpec messages,&#xa;which allows man-in-the-middle attackers to trigger use of a zero&#xa;length master key in certain OpenSSL-to-OpenSSL communications, and&#xa;consequently hijack sessions or obtain sensitive information, via&#xa;a crafted TLS handshake, aka the &quot;CCS Injection&quot; vulnerability.&#xa;    </elem>
+</table>
+<table key="refs">
+<elem>http://www.cvedetails.com/cve/2014-0224</elem>
+<elem>http://www.openssl.org/news/secadv_20140605.txt</elem>
+<elem>https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-0224</elem>
+</table>
+</table>
+</script><script id="ssl-poodle" output="&#xa;  VULNERABLE:&#xa;  SSL POODLE information leak&#xa;    State: VULNERABLE&#xa;    IDs:  BID:70574  CVE:CVE-2014-3566&#xa;          The SSL protocol 3.0, as used in OpenSSL through 1.0.1i and other&#xa;          products, uses nondeterministic CBC padding, which makes it easier&#xa;          for man-in-the-middle attackers to obtain cleartext data via a&#xa;          padding-oracle attack, aka the &quot;POODLE&quot; issue.&#xa;    Disclosure date: 2014-10-14&#xa;    Check results:&#xa;      TLS_RSA_WITH_AES_128_CBC_SHA&#xa;    References:&#xa;      https://www.securityfocus.com/bid/70574&#xa;      https://www.imperialviolet.org/2014/10/14/poodle.html&#xa;      https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-3566&#xa;      https://www.openssl.org/~bodo/ssl-poodle.pdf&#xa;"><table key="CVE-2014-3566">
+<elem key="title">SSL POODLE information leak</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="ids">
+<elem>BID:70574</elem>
+<elem>CVE:CVE-2014-3566</elem>
+</table>
+<table key="description">
+<elem>    The SSL protocol 3.0, as used in OpenSSL through 1.0.1i and other&#xa;    products, uses nondeterministic CBC padding, which makes it easier&#xa;    for man-in-the-middle attackers to obtain cleartext data via a&#xa;    padding-oracle attack, aka the &quot;POODLE&quot; issue.</elem>
+</table>
+<table key="dates">
+<table key="disclosure">
+<elem key="day">14</elem>
+<elem key="month">10</elem>
+<elem key="year">2014</elem>
+</table>
+</table>
+<elem key="disclosure">2014-10-14</elem>
+<table key="check_results">
+<elem>TLS_RSA_WITH_AES_128_CBC_SHA</elem>
+</table>
+<table key="refs">
+<elem>https://www.securityfocus.com/bid/70574</elem>
+<elem>https://www.imperialviolet.org/2014/10/14/poodle.html</elem>
+<elem>https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-3566</elem>
+<elem>https://www.openssl.org/~bodo/ssl-poodle.pdf</elem>
+</table>
+</table>
+</script><script id="ssl-dh-params" output="&#xa;  VULNERABLE:&#xa;  Diffie-Hellman Key Exchange Insufficient Group Strength&#xa;    State: VULNERABLE&#xa;      Transport Layer Security (TLS) services that use Diffie-Hellman groups&#xa;      of insufficient strength, especially those using one of a few commonly&#xa;      shared groups, may be susceptible to passive eavesdropping attacks.&#xa;    Check results:&#xa;      WEAK DH GROUP 1&#xa;            Cipher Suite: TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA&#xa;            Modulus Type: Safe prime&#xa;            Modulus Source: Unknown/Custom-generated&#xa;            Modulus Length: 1024&#xa;            Generator Length: 8&#xa;            Public Key Length: 1024&#xa;    References:&#xa;      https://weakdh.org&#xa;"><table key="NMAP-35">
+<elem key="title">Diffie-Hellman Key Exchange Insufficient Group Strength</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="description">
+<elem>Transport Layer Security (TLS) services that use Diffie-Hellman groups&#xa;of insufficient strength, especially those using one of a few commonly&#xa;shared groups, may be susceptible to passive eavesdropping attacks.</elem>
+</table>
+<table key="check_results">
+<elem>WEAK DH GROUP 1&#xa;      Cipher Suite: TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA&#xa;      Modulus Type: Safe prime&#xa;      Modulus Source: Unknown/Custom-generated&#xa;      Modulus Length: 1024&#xa;      Generator Length: 8&#xa;      Public Key Length: 1024</elem>
+</table>
+<table key="refs">
+<elem>https://weakdh.org</elem>
+</table>
+</table>
+</script></port>
+<port protocol="tcp" portid="5900"><state state="closed" reason="reset" reason_ttl="64"/><service name="vnc" method="table" conf="3"/></port>
+<port protocol="tcp" portid="6667"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="irc" product="UnrealIRCd" hostname="irc.Metasploitable.LAN" method="probed" conf="10"><cpe>cpe:/a:unrealircd:unrealircd</cpe></service><script id="irc-unrealircd-backdoor" output="Looks like trojaned version of unrealircd. See http://seclists.org/fulldisclosure/2010/Jun/277"/></port>
+<port protocol="tcp" portid="8009"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ajp13" product="Apache Jserv" extrainfo="Protocol v1.3" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="8180"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="Apache Tomcat/Coyote JSP engine" version="1.1" method="probed" conf="10"><cpe>cpe:/a:apache:coyote_http_connector:1.1</cpe></service><script id="http-stored-xss" output="Couldn&apos;t find any stored XSS vulnerabilities."/><script id="http-sql-injection" output="ERROR: Script execution failed (use -d to debug)"/><script id="http-slowloris-check" output="&#xa;  VULNERABLE:&#xa;  Slowloris DOS attack&#xa;    State: LIKELY VULNERABLE&#xa;    IDs:  CVE:CVE-2007-6750&#xa;      Slowloris tries to keep many connections to the target web server open and hold&#xa;      them open as long as possible.  It accomplishes this by opening connections to&#xa;      the target web server and sending a partial request. By doing so, it starves&#xa;      the http server&apos;s resources causing Denial Of Service.&#xa;      &#xa;    Disclosure date: 2009-09-17&#xa;    References:&#xa;      http://ha.ckers.org/slowloris/&#xa;      https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-6750&#xa;"><table key="CVE-2007-6750">
+<elem key="title">Slowloris DOS attack</elem>
+<elem key="state">LIKELY VULNERABLE</elem>
+<table key="ids">
+<elem>CVE:CVE-2007-6750</elem>
+</table>
+<table key="description">
+<elem>Slowloris tries to keep many connections to the target web server open and hold&#xa;them open as long as possible.  It accomplishes this by opening connections to&#xa;the target web server and sending a partial request. By doing so, it starves&#xa;the http server&apos;s resources causing Denial Of Service.&#xa;</elem>
+</table>
+<table key="dates">
+<table key="disclosure">
+<elem key="day">17</elem>
+<elem key="month">09</elem>
+<elem key="year">2009</elem>
+</table>
+</table>
+<elem key="disclosure">2009-09-17</elem>
+<table key="exploit_results">
+</table>
+<table key="refs">
+<elem>http://ha.ckers.org/slowloris/</elem>
+<elem>https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-6750</elem>
+</table>
+</table>
+</script><script id="http-dombased-xss" output="Couldn&apos;t find any DOM based XSS."/><script id="http-server-header" output="Apache-Coyote/1.1"><elem>Apache-Coyote/1.1</elem>
+</script><script id="http-enum" output="&#xa;  /admin/: Possible admin folder&#xa;  /admin/index.html: Possible admin folder&#xa;  /admin/login.html: Possible admin folder&#xa;  /admin/admin.html: Possible admin folder&#xa;  /admin/account.html: Possible admin folder&#xa;  /admin/admin_login.html: Possible admin folder&#xa;  /admin/home.html: Possible admin folder&#xa;  /admin/admin-login.html: Possible admin folder&#xa;  /admin/adminLogin.html: Possible admin folder&#xa;  /admin/controlpanel.html: Possible admin folder&#xa;  /admin/cp.html: Possible admin folder&#xa;  /admin/index.jsp: Possible admin folder&#xa;  /admin/login.jsp: Possible admin folder&#xa;  /admin/admin.jsp: Possible admin folder&#xa;  /admin/home.jsp: Possible admin folder&#xa;  /admin/controlpanel.jsp: Possible admin folder&#xa;  /admin/admin-login.jsp: Possible admin folder&#xa;  /admin/cp.jsp: Possible admin folder&#xa;  /admin/account.jsp: Possible admin folder&#xa;  /admin/admin_login.jsp: Possible admin folder&#xa;  /admin/adminLogin.jsp: Possible admin folder&#xa;  /manager/html/upload: Apache Tomcat (401 Unauthorized)&#xa;  /manager/html: Apache Tomcat (401 Unauthorized)&#xa;  /admin/view/javascript/fckeditor/editor/filemanager/connectors/test.html: OpenCart/FCKeditor File upload&#xa;  /admin/includes/FCKeditor/editor/filemanager/upload/test.html: ASP Simple Blog / FCKeditor File Upload&#xa;  /admin/jscript/upload.html: Lizard Cart/Remote File upload&#xa;  /webdav/: Potentially interesting folder&#xa;"/><script id="http-csrf" output="Couldn&apos;t find any CSRF vulnerabilities."/></port>
+</ports>
+<hostscript><script id="smb-vuln-ms10-054" output="false">false</script><script id="smb-vuln-ms10-061" output="false">false</script><script id="smb-vuln-regsvc-dos" output="ERROR: Script execution failed (use -d to debug)"/></hostscript><times srtt="13" rttvar="15" to="100000"/>
+</host>
+<runstats><finished time="1796655651" timestr="Mon Dec  7 15:00:51 2026" summary="Nmap done at Mon Dec  7 15:00:51 2026; 1 IP address (1 host up) scanned in 469.11 seconds" elapsed="469.11" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

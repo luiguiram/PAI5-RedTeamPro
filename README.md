@@ -15,10 +15,10 @@
 | :--- | :---: | :--- |
 | **Fase 0 — Laboratorio Aislado** | **Completada** | `evidencias/00_entorno/01_docker_lab.log`, `02_network_isolation.log`, `03_tool_versions.log`, `evidencias/diagramas/lab_architecture.svg` |
 | **Fase 1 — Reconocimiento** | **Completada** | `evidencias/01_reconocimiento/01_host_discovery.log`, `02_nmap_full.log`, `03_banners_servicios.log`, `nmap_full.{nmap,xml,gnmap}` |
-| **Fase 2 — Análisis de Vulnerabilidades** | **Pendiente** | Guardar salidas en `evidencias/02_vulnerabilidades/` |
+| **Fase 2 — Análisis de Vulnerabilidades** | **Completada** | `evidencias/02_vulnerabilidades/01_nmap_vuln.log`, `nmap_vuln.xml`, `02_nikto_http.txt`, `03_searchsploit.log` + capturas PNG |
 | **Fase 3 — Explotación (mín. 2 vulns)** | **Pendiente** | Guardar logs y configuraciones reproducibles en `evidencias/03_explotacion/` y `scripts/` |
 | **Fase 4 — Escalada y Post-Explotación** | **Pendiente** | Guardar evidencias (redactadas) en `evidencias/04_escalada_post/` |
-| **Fase 5 — Informe, Auditoría y ZIP** | **Pendiente** | `INFORME-PAI5-ST3.md`, `INFORME-PAI5-ST3.pdf` (máx. 20 págs. cuerpo) y `PAI5-ST3.zip` |
+| **Fase 5 — Informe, Auditoría y ZIP** | **Borrador v0.8** | `INFORME-PAI5-ST3.md` e `INFORME-PAI5-ST3.pdf` (10 págs. de cuerpo / 15 totales); pendiente añadir Fases 3–4 y generar `PAI5-ST3.zip` |
 
 ---
 
