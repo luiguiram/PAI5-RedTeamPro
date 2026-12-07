@@ -11,118 +11,113 @@
 
 ## 1. Estado Actual del Proyecto
 
-| Fase | Estado | Evidencias ya generadas |
+> **IMPORTANTE:** Las Fases **0, 1 y 2 ya están completadas**, verificadas y documentadas en el informe borrador **v0.8** (`INFORME-PAI5-ST3.md` e `INFORME-PAI5-ST3.pdf`). **NO hace falta repetir** `00_verify_lab.sh`, `01_recon.sh` ni `02_vuln_scan.sh`.
+
+| Fase | Estado | Evidencias ya generadas / Pendientes |
 | :--- | :---: | :--- |
-| **Fase 0 — Laboratorio Aislado** | **Completada** | `evidencias/00_entorno/01_docker_lab.log`, `02_network_isolation.log`, `03_tool_versions.log`, `evidencias/diagramas/lab_architecture.svg` |
-| **Fase 1 — Reconocimiento** | **Completada** | `evidencias/01_reconocimiento/01_host_discovery.log`, `02_nmap_full.log`, `03_banners_servicios.log`, `nmap_full.{nmap,xml,gnmap}` |
-| **Fase 2 — Análisis de Vulnerabilidades** | **Completada** | `evidencias/02_vulnerabilidades/01_nmap_vuln.log`, `nmap_vuln.xml`, `02_nikto_http.txt`, `03_searchsploit.log` + capturas PNG |
-| **Fase 3 — Explotación (mín. 2 vulns)** | **Pendiente** | Guardar logs y configuraciones reproducibles en `evidencias/03_explotacion/` y `scripts/` |
-| **Fase 4 — Escalada y Post-Explotación** | **Pendiente** | Guardar evidencias (redactadas) en `evidencias/04_escalada_post/` |
-| **Fase 5 — Informe, Auditoría y ZIP** | **Borrador v0.8** | `INFORME-PAI5-ST3.md` e `INFORME-PAI5-ST3.pdf` (10 págs. de cuerpo / 15 totales); pendiente añadir Fases 3–4 y generar `PAI5-ST3.zip` |
+| **Fase 0 — Laboratorio Aislado** | **Completada** | `evidencias/00_entorno/*.log`, `evidencias/diagramas/lab_architecture.svg`, `capturas/01_entorno_aislamiento.png` |
+| **Fase 1 — Reconocimiento** | **Completada** | `evidencias/01_reconocimiento/*`, `capturas/02_reconocimiento_nmap.png` |
+| **Fase 2 — Análisis de Vulnerabilidades** | **Completada** | `evidencias/02_vulnerabilidades/*`, `capturas/03_analisis_vuln_nse.png`, `04_analisis_web_nikto.png`, `05_catalogo_searchsploit.png` |
+| **Fase 3 — Explotación (mín. 2 vulns)** | **Pendiente** | **Falta grabar:** `evidencias/03_explotacion/hallazgo1.log`, `hallazgo2.log` (+ scripts/configs en `scripts/` y capturas `.png`) |
+| **Fase 4 — Escalada y Post-Explotación** | **Pendiente** | **Falta grabar:** `evidencias/04_escalada_post/escalada_post.log` (+ captura `.png` censurada) |
+| **Fase 5 — Informe Final y ZIP** | **Borrador v0.8** | `INFORME-PAI5-ST3.md` / `.pdf` (10 págs. de cuerpo / 15 totales). Pendiente rellenar bloques `[PENDIENTE]` -> v1.0 y generar `PAI5-ST3.zip` |
 
 ---
 
-## 2. Puesta en Marcha del Laboratorio en Cualquier Equipo
+## 2. Qué Falta Exactamente (Grabaciones de Fases 3 y 4)
 
-El laboratorio se ejecuta en contenedores Docker aislados mediante `lab/docker-compose.yml` sobre la red privada `redteam_isolated_net` (`172.28.0.0/24` con `internal: true`, sin salida a Internet ni exposición de puertos al anfitrión):
+### Paso 1 — Entrar al contenedor atacante (si no estás ya dentro)
+Si el laboratorio no estuviera levantado (en otro equipo del grupo), arráncalo primero con `cd lab && docker compose up -d --build`. Después entra al contenedor atacante (`172.28.0.20`):
 
-- **Atacante (`pai5-attacker`):** `172.28.0.20` (Kali Linux Rolling con Nmap, Metasploit, Nikto, SearchSploit, Hydra, Curl, Netcat, FTP, SMBClient).
-- **Objetivo (`pai5-target`):** `172.28.0.10` (`tleemcjr/metasploitable2`).
-
-### Pasos iniciales para colaboradores (`devleocarvalho`, `Paula-Benitez`, `luiguiram`)
-
-1. **Clonar el repositorio y entrar en la carpeta:**
-   ```bash
-   git clone https://github.com/luiguiram/PAI5-RedTeamPro.git
-   cd PAI5-RedTeamPro
-   ```
-2. **Construir y levantar el laboratorio aislado:**
-   ```bash
-   cd lab
-   docker compose up -d --build
-   docker compose ps
-   ```
-3. **Verificar aislamiento (opcional si ya se validó, recomendado tras recrear):**
-   ```bash
-   docker exec pai5-attacker /workspace/scripts/00_verify_lab.sh
-   ```
-4. **Acceder a la terminal del contenedor atacante:**
-   ```bash
-   docker exec -it pai5-attacker bash
-   ```
-   Dentro del contenedor, `/workspace/scripts` y `/workspace/evidencias` están montados directamente sobre las carpetas locales del repositorio.
-
----
-
-## 3. Cómo Continuar con las Fases Pendientes
-
-### Paso A — Registrar evidencias limpias durante las pruebas
-Antes de ejecutar cualquier prueba dentro de `pai5-attacker`, graba la sesión de terminal en el directorio correspondiente:
 ```bash
-script -f /workspace/evidencias/<carpeta>/<nombre_prueba>.log
-# ... ejecutar la comprobación ...
+docker exec -it pai5-attacker bash
+```
+
+El objetivo autorizado dentro de la red aislada `redteam_isolated_net` (`internal: true`) es **`172.28.0.10`**.
+
+---
+
+### Paso 2 — Cómo usar `script -f` correctamente para grabar las 3 sesiones que faltan
+
+`script -f <archivo.log>` es una **grabadora de terminal**: empieza a grabar todo lo que escribes y ves en pantalla hasta que escribes `exit`.
+
+> **Errores frecuentes que debes evitar:**
+> 1. **NO escribas la ruta del `.log` sola** sin `script -f` delante (dará `Permission denied`).
+> 2. **NO escribas `exit` justo después de abrir `script -f`** sin haber realizado la prueba en medio (si no, el log quedará vacío).
+> 3. **NO anides varios `script -f` a la vez:** abre uno, haz esa prueba, ciérralo con `exit`, y solo entonces abre el siguiente.
+
+Sigue este orden exacto dentro de `pai5-attacker`:
+
+#### A) Grabación 1 — Primera vulnerabilidad y acceso inicial no autorizado
+```bash
+script -f /workspace/evidencias/03_explotacion/hallazgo1.log
+# 1. Realiza aquí tu prueba de la vulnerabilidad 1 contra 172.28.0.10
+#    (consulta el flujo metodológico en PAI-5-Estudio_de_caso_v7.pdf y tus resultados de Fase 2).
+# 2. Comprueba el acceso obtenido (id / whoami / hostname).
+# 3. Al terminar esta prueba, cierra la grabación:
 exit
 ```
 
-### Paso B — Qué debe quedar documentado en cada carpeta
-1. **`evidencias/02_vulnerabilidades/`**
-   - Resultados del análisis automatizado de vulnerabilidades (por ejemplo, ejecución de `scripts/02_vuln_scan.sh` o escáneres equivalentes) y correlación de los servicios detectados en `evidencias/01_reconocimiento/02_nmap_full.log` con **CVE, CWE, puntuación CVSS, estado CISA KEV y técnica MITRE ATT&CK**.
-2. **`evidencias/03_explotacion/` y `scripts/`**
-   - Evidencia reproducible de **al menos dos vulnerabilidades distintas** sobre `172.28.0.10`, incluyendo ficheros de configuración o scripts propios en `scripts/`.
-   - Debe quedar demostrado de forma clara el **acceso inicial no autorizado** (`id`, `whoami`, `hostname`).
-3. **`evidencias/04_escalada_post/`**
-   - Evidencia reproducible de la **escalada de privilegios hasta `root`** (`id` antes y después).
-   - *Nota de entorno:* al ejecutarse el objetivo en contenedor Docker, comparte el kernel del anfitrión; por ello la escalada local debe enfocarse en **debilidades de configuración en espacio de usuario** dentro del sistema objetivo (por ejemplo, permisos SUID, servicios o tareas mal configuradas) y no en fallos antiguos del kernel.
-   - Comprobación de alcance obtenido en post-explotación (estructura del sistema, ficheros restringidos) **sin volcar credenciales reales**.
-4. **`evidencias/capturas/`**
-   - Capturas en formato `.png` de todas las fases (entorno aislado, reconocimiento, análisis de vulnerabilidades, cada explotación, escalada a `root` y post-explotación) para embeberlas en el informe PDF.
+#### B) Grabación 2 — Segunda vulnerabilidad distinta
+```bash
+script -f /workspace/evidencias/03_explotacion/hallazgo2.log
+# 1. Realiza aquí tu prueba sobre una segunda vulnerabilidad distinta de 172.28.0.10.
+# 2. Comprueba el resultado obtenido.
+# 3. Al terminar esta prueba, cierra la grabación:
+exit
+```
+
+#### C) Grabación 3 — Escalada de privilegios a `root` y alcance de post-explotación
+```bash
+script -f /workspace/evidencias/04_escalada_post/escalada_post.log
+# 1. Desde una sesión sin privilegios, evalúa la debilidad local en espacio de usuario
+#    (nota: en Docker el kernel es moderno, por lo que aplican configuraciones locales como SUID/permisos).
+# 2. Verifica la elevación a root (id antes y después) y el alcance en el sistema
+#    SIN volcar contraseñas en claro ni hashes reales.
+# 3. Al terminar, cierra la grabación:
+exit
+```
+
+#### D) Ficheros auxiliares y capturas visuales
+- Si utilizas scripts o ficheros de configuración propios (por ejemplo `.rc`), guárdalos también en `/workspace/scripts/`.
+- Guarda las capturas `.png` de tus pruebas en `/workspace/evidencias/capturas/` (o pide regenerarlas automáticamente desde los `.log` grabados).
 
 > **REGLA CRÍTICA — CERO CREDENCIALES:**  
-> Está prohibido entregar contraseñas en texto claro, tokens o hashes de `/etc/shadow` sin censurar en logs, capturas, scripts o en el informe. Si alguna salida muestra un dato sensible, sustitúyelo inmediatamente por `[REDACTED]`.
+> Está prohibido entregar contraseñas por defecto, tokens o hashes reales sin censurar en logs, capturas (incluida cualquier captura web del navegador) o en el informe. Sustituye siempre cualquier dato sensible por `[REDACTED]`.
 
 ---
 
-## 4. Flujo de Trabajo en Git y Control de Calidad
+## 3. Normalizar Permisos, Auditar y Subir a GitHub
 
-Al trabajar dentro del contenedor `pai5-attacker` (usuario `root`), los ficheros nuevos en `evidencias/` pueden quedar con propietario `root` en el anfitrión. Antes de hacer `commit`, normaliza permisos, audita credenciales y sube tus cambios:
+Al terminar las grabaciones y salir del contenedor (`exit` hasta tu terminal Linux local):
 
 ```bash
-# 1. (Si hace falta) devolver la propiedad de evidencias a tu usuario local
-sudo chown -R $(id -u):$(id -g) evidencias/
+cd /home/thespace81/Documentos/SSII/PAI5/PAI5-ST3
+
+# 1. Devolver la propiedad de los ficheros creados en Docker a tu usuario local
+sudo chown -R $(id -u):$(id -g) evidencias/ scripts/
 
 # 2. Auditoría obligatoria de cero credenciales (debe devolver exit 0)
 python3 scripts/sanitize_check.py
 
-# 3. Sincronizar y subir cambios al repositorio
+# 3. Subir las nuevas evidencias a GitHub
 git pull --rebase origin main
 git add .
-git commit -m "docs(pai5): añadir evidencias de fase <X>"
+git commit -m "feat(pai5): añadir grabaciones y evidencias de Fases 3 y 4"
 git push origin main
 ```
 
 ---
 
-## 5. Redacción del Informe Final y Empaquetado (`PAI5-ST3.zip`)
+## 4. Cierre Final del Informe (v1.0) y Empaquetado (`PAI5-ST3.zip`)
 
-Una vez reunidas todas las evidencias en `evidencias/`:
-
-1. **Redactar `INFORME-PAI5-ST3.md`** en la raíz del proyecto respetando la estructura oficial de la asignatura (`Normas del Entregable.txt`):
-   - Portada e Índice *(no computan para el límite de páginas)*
-   - 1. Resumen ejecutivo *(media página)*
-   - 2. Alcance y escenario
-   - 3. Metodología y herramientas *(NIST SP 800-115, MITRE ATT&CK y versiones exactas)*
-   - 4. Reconocimiento
-   - 5. Explotación *(por hallazgo: descripción, CVE/CWE/CVSS, MITRE ATT&CK, PoC y pasos reproducibles)*
-   - 6. Escalada de privilegios y post-explotación
-   - 7. Plan de mitigación *(una recomendación concreta por cada hallazgo)*
-   - 8. Conclusiones
-   - Referencias y Anexos *(no computan para el límite de páginas; los anexos solo contienen logs/capturas)*
-2. **Compilar el PDF oficial** y verificar que el cuerpo (apartados 1–8) no supera las **20 páginas**:
+1. Sustituir los bloques `[PENDIENTE: ...]` en las secciones **5** y **6** de `INFORME-PAI5-ST3.md` con las evidencias, capturas y pasos reproducibles de las pruebas realizadas (y actualizar el Control de Versiones a **1.0**).
+2. Compilar el PDF oficial y comprobar que el cuerpo (apartados 1–8) no supera las **20 páginas**:
    ```bash
    python3 generate_pdf.py
    pdfinfo INFORME-PAI5-ST3.pdf
    ```
-3. **Detener el laboratorio y generar el ZIP entregable:**
+3. Detener el laboratorio aislado, pasar la auditoría final y crear el ZIP entregable:
    ```bash
    cd lab && docker compose down && cd ..
    python3 scripts/sanitize_check.py
@@ -132,13 +127,15 @@ Una vez reunidas todas las evidencias en `evidencias/`:
 
 ---
 
-## 6. Estructura del Repositorio
+## 5. Estructura del Repositorio
 
 ```text
 PAI5-ST3/
 ├── .gitignore
 ├── README.md                    # Esta guía de continuación
-├── generate_pdf.py              # Compilador Markdown -> PDF (Chromium/Brave headless)
+├── INFORME-PAI5-ST3.md          # Informe técnico oficial (actualmente v0.8)
+├── INFORME-PAI5-ST3.pdf         # PDF compilado (15 págs. totales / 10 cuerpo)
+├── generate_pdf.py              # Compilador Markdown -> PDF (Brave/Chromium headless)
 ├── lab/
 │   ├── Dockerfile.attacker      # Kali Linux Rolling + toolchain de auditoría
 │   └── docker-compose.yml       # Red aislada internal:true (172.28.0.0/24)
@@ -147,14 +144,15 @@ PAI5-ST3/
 │   ├── 01_recon.sh              # Fase 1: descubrimiento Nmap completo y banners
 │   ├── 02_vuln_scan.sh          # Fase 2: NSE vuln, Nikto y SearchSploit
 │   ├── generate_diagrams.py     # Generador de diagramas SVG
+│   ├── render_terminal_captures.py # Generador de capturas PNG desde logs reales
 │   ├── sanitize_check.py        # Auditoría automática de cero credenciales
 │   └── rc/                      # Scripts/configuraciones reproducibles de pruebas
 └── evidencias/
-    ├── 00_entorno/
-    ├── 01_reconocimiento/
-    ├── 02_vulnerabilidades/
-    ├── 03_explotacion/
-    ├── 04_escalada_post/
-    ├── capturas/
-    └── diagramas/
+    ├── 00_entorno/              # Completa
+    ├── 01_reconocimiento/       # Completa
+    ├── 02_vulnerabilidades/     # Completa
+    ├── 03_explotacion/          # Pendiente: hallazgo1.log, hallazgo2.log
+    ├── 04_escalada_post/        # Pendiente: escalada_post.log
+    ├── capturas/                # PNGs Fases 0-2 listos; añadir Fases 3-4
+    └── diagramas/               # Diagramas SVG
 ```
