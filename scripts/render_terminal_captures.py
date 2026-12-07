@@ -13,7 +13,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVID_DIR = os.path.join(BASE_DIR, "evidencias")
 CAP_DIR = os.path.join(EVID_DIR, "capturas")
 
-ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07")
+HASH_RE = re.compile(r"\$(?:1|5|6|2a|2b|y)\$[^:\s]+")
 
 
 def load_font(size: int = 15, bold: bool = False):
@@ -28,20 +29,32 @@ def load_font(size: int = 15, bold: bool = False):
     return ImageFont.load_default()
 
 
+def apply_backspaces(line: str) -> str:
+    buf: list[str] = []
+    for ch in line:
+        if ch == "\x08":
+            if buf:
+                buf.pop()
+        else:
+            buf.append(ch)
+    return "".join(buf)
+
+
 def clean_lines(raw_text: str) -> list[str]:
     text = ANSI_RE.sub("", raw_text).replace("\r", "")
-    return text.splitlines()
+    text = HASH_RE.sub("[REDACTED]", text)
+    return [apply_backspaces(ln) for ln in text.splitlines()]
 
 
 def line_color(line: str) -> tuple[int, int, int]:
     low = line.lower()
-    if "vulnerable" in low or "cve-" in low or "backdoor" in low:
+    if "vulnerable" in low or "cve-" in low or "backdoor" in low or "euid=0(root)" in low or "uid=0(root)" in low:
         return (248, 113, 113)  # rojo claro
-    if "[ok]" in low or "open " in low or "0% packet loss" in low:
+    if "[ok]" in low or "[+]" in low or "open " in low or "0% packet loss" in low or "session 1 opened" in low or "server username: root" in low:
         return (74, 222, 128)   # verde
-    if line.startswith("===") or line.startswith("---") or line.startswith("$ ") or line.startswith("# "):
+    if line.startswith("===") or line.startswith("---") or line.startswith("$ ") or line.startswith("# ") or line.startswith("msf ") or line.startswith("meterpreter >"):
         return (96, 165, 250)   # azul
-    if "cwe-" in low or "missing" in low or "outdated" in low:
+    if "cwe-" in low or "missing" in low or "outdated" in low or "[*]" in low or "[redacted]" in low:
         return (251, 191, 36)   # ambar
     return (226, 232, 240)      # gris claro
 
@@ -170,6 +183,67 @@ def main():
         "pai5-attacker (172.28.0.20) — Fase 2: Correlación con Exploit-DB (SearchSploit)",
         cap5,
         "05_catalogo_searchsploit.png",
+    )
+
+    # 6. Fase 3 — Hallazgo 1 (vsftpd 2.3.4 -> Meterpreter root)
+    h1_lines = read_log("03_explotacion/hallazgo1.log")
+    cap6 = [ln for ln in h1_lines[47:135] if ln.strip() != ""]
+    render_terminal_png(
+        "pai5-attacker (172.28.0.20) — Fase 3 (H-01): vsftpd 2.3.4 (CVE-2011-2523) -> Meterpreter",
+        cap6[:45],
+        "06_explotacion_vsftpd_meterpreter.png",
+    )
+
+    # 7. Fase 3 — Hallazgo 2 (Samba 3.0.20 -> Command shell root)
+    h2_lines = read_log("03_explotacion/hallazgo2.log")
+    cap7 = [ln for ln in h2_lines[49:84] if ln.strip() != ""]
+    render_terminal_png(
+        "pai5-attacker (172.28.0.20) — Fase 3 (H-02): Samba 3.0.20 (CVE-2007-2447) -> Shell root",
+        cap7,
+        "07_explotacion_samba_root.png",
+    )
+
+    # 8. Fase 4 — Escalada local: distccd (daemon) -> SUID nmap -> euid=0(root)
+    er_lines = read_log("04_escalada_post/escalada_root.log")
+    cap8 = []
+    for idx, ln in enumerate(er_lines[49:165], start=50):
+        if not ln.strip():
+            continue
+        if 78 <= idx <= 108 and "/usr/bin/nmap" not in ln and "/bin/su" not in ln and "find /" not in ln:
+            if idx == 78:
+                cap8.append("  [... lista de binarios SUID omitida; detectado /usr/bin/nmap ...]")
+            continue
+        if 123 <= idx <= 155:
+            if idx == 123:
+                cap8.append("  [... restantes líneas de /etc/shadow omitidas y redactadas ...]")
+            continue
+        cap8.append(ln)
+    render_terminal_png(
+        "pai5-attacker (172.28.0.20) — Fase 4: Acceso distccd (daemon) y Escalada SUID a root",
+        cap8,
+        "08_escalada_distcc_suid_root.png",
+    )
+
+    # 9. Fase 4 — Alcance de Post-Explotación (redactado)
+    ep_lines = read_log("04_escalada_post/escalada_post.log")
+    cap9 = []
+    for idx, ln in enumerate(ep_lines[64:125], start=65):
+        if not ln.strip():
+            continue
+        if 77 <= idx <= 90:
+            if idx == 77:
+                cap9.append("  [banner /etc/issue — metasploitable2]")
+            continue
+        cap9.append(ln)
+    cap9.append("")
+    cap9.append("--- Extracto de servicios activos y puertos en escucha (netstat -tulpn) ---")
+    for ln in ep_lines[253:278]:
+        if ln.strip():
+            cap9.append(ln)
+    render_terminal_png(
+        "pai5-attacker (172.28.0.20) — Fase 4: Alcance de Post-Explotación en 172.28.0.10 (Redactado)",
+        cap9,
+        "09_post_explotacion_alcance.png",
     )
 
 

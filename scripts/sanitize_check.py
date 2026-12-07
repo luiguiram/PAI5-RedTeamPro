@@ -21,7 +21,7 @@ PATTERNS = [
     ("Unix shadow hash ($1$/$5$/$6$/$y$)", re.compile(r"\$(?:1|5|6|2a|2b|y)\$[A-Za-z0-9./$]{8,}")),
     ("Shadow entry with hash", re.compile(r"^[a-z_][a-z0-9_-]*:\$[1256y]\$[^:\s]+:", re.MULTILINE)),
     ("Private key block", re.compile(r"-----BEGIN (?:RSA |DSA |EC |OPENSSH )?PRIVATE KEY-----")),
-    ("Known Metasploitable password string", re.compile(r"\bmsfadmin\s*[:=]\s*msfadmin\b", re.IGNORECASE)),
+    ("Known Metasploitable password string", re.compile(r"\bmsfadmin\s*[:=/]\s*msfadmin\b", re.IGNORECASE)),
     ("SSH/FTP hardcoded password assignment", re.compile(r"(?:password|passwd|PASS)\s*[:=]\s*['\"]?(?!\[REDACTED\]|<REDACTED>|x\b|\*\b)[A-Za-z0-9!@#$%^&*_-]{3,}['\"]?", re.IGNORECASE)),
 ]
 

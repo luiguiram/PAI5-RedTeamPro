@@ -10,7 +10,7 @@
 
 | Metadato Institucional | Detalle Oficial |
 | :--- | :--- |
-| **Fecha de Emisión** | 07 de diciembre de 2026 *(Borrador Técnico v0.8 — Fases 0, 1 y 2 completadas)* |
+| **Fecha de Emisión** | 08 de diciembre de 2026 *(Versión Final 1.0 — Ciclo Completo Verificado)* |
 | **Fecha Límite Oficial** | 16 de diciembre de 2026 (23:59 h) |
 | **Equipo Evaluador / Red Team** | **Security Team 3 (Grupo 3)** |
 | **Analistas de Seguridad** | Kleber Leonardo de Carvalho<br>Paula Benítez<br>Luigui Juan Guillermo Ramos |
@@ -18,7 +18,7 @@
 | **Clasificación del Documento** | **CONFIDENCIAL / USO ACADÉMICO RESTRINGIDO (TLP:AMBER)** |
 | **Identificador del Entregable** | `PAI5-ST3.zip` |
 | **Repositorio Oficial** | [https://github.com/luiguiram/PAI5-RedTeamPro](https://github.com/luiguiram/PAI5-RedTeamPro) |
-| **Estado del Documento** | **Fases 0–2 Verificadas** *(Pendiente incorporar evidencias manuales del equipo en Fases 3 y 4)* |
+| **Estado del Documento** | **Completado y Verificado** *(Fases 0–4 ejecutadas; 3 vulnerabilidades explotadas + escalada `daemon -> root` + auditoría de cero credenciales)* |
 
 ---
 
@@ -27,8 +27,8 @@
 | Versión | Fecha | Autor(es) | Resumen de Modificaciones |
 | :---: | :---: | :--- | :--- |
 | **0.5** | 01/12/2026 | Security Team 3 | Despliegue de laboratorio Docker Compose aislado (`internal: true`), verificación de red y reconocimiento inicial (Fase 1). |
-| **0.8** | 07/12/2026 | Security Team 3 | Ejecución de análisis de vulnerabilidades (Nmap NSE, Nikto, SearchSploit), correlación CVE/CWE/CVSS/MITRE ATT&CK, plan de mitigación y estructura completa del informe. |
-| **1.0** | *Pendiente* | Security Team 3 | Incorporación de pruebas reproducibles de Fase 3 (explotación), Fase 4 (escalada a `root` y post-explotación redactada) y cierre final. |
+| **0.8** | 07/12/2026 | Security Team 3 | Ejecución de análisis de vulnerabilidades (Nmap NSE, Nikto, SearchSploit), correlación CVE/CWE/CVSS/MITRE ATT&CK y plan de mitigación. |
+| **1.0** | 08/12/2026 | Security Team 3 | Validación reproducible de 3 vulnerabilidades (`vsftpd`, `Samba`, `distccd`), escalada local SUID (`daemon -> root`), post-explotación redactada, capturas PNG y empaquetado final. |
 
 ---
 
@@ -57,9 +57,13 @@ La organización **INSEGUS** encomendó a **Security Team 3 (ST3)** la realizaci
 
 Para garantizar el estricto cumplimiento legal y ético de la auditoría, todas las pruebas se ejecutaron en un **laboratorio privado completamente aislado** implementado mediante contenedores Docker (`redteam_isolated_net`, `172.28.0.0/24` con parámetro `internal: true`), compuesto por un nodo atacante basado en **Kali Linux Rolling (`172.28.0.20`)** y un sistema objetivo intencionadamente vulnerable **`tleemcjr/metasploitable2` (`172.28.0.10`)**, sin salida a Internet ni exposición de puertos hacia el equipo anfitrión.
 
-Hasta la emisión de esta revisión (**v0.8**), se han completado de forma íntegra y reproducible las fases de **Planificación/Verificación de Entorno (Fase 0)**, **Reconocimiento Activo (Fase 1)** y **Análisis de Vulnerabilidades (Fase 2)**. Partiendo exclusivamente de la dirección IP del objetivo, se identificaron **25 puertos TCP abiertos** con servicios severamente desactualizados y configuraciones inseguras por defecto. El escaneo automatizado mediante **Nmap NSE (`--script vuln`)**, **Nikto 2.6.1** y la correlación con **Exploit-DB (`searchsploit`)** confirmaron la presencia de vulnerabilidades de severidad **Crítica y Alta**, entre las que destacan: ejecución remota en `distccd v1` (`CVE-2004-2687`, CVSS v2 `9.3`), puerta trasera en `vsftpd 2.3.4` (`CVE-2011-2523`, CVSS v3 `9.8`), servicio `ingreslock` con shell expuesta en `1524/tcp`, carga remota de clases en `Java RMI` (`1099/tcp`), versión vulnerable de `Samba 3.0.20` (`CVE-2007-2447`), `UnrealIRCd 3.2.8.1` (`CVE-2010-2075`), debilidades criptográficas TLS (`CVE-2014-3566` POODLE, `CVE-2015-4000` Logjam, `CVE-2014-0224` CCS Injection) y exposición de paneles administrativos y fuga de información en `Apache 2.2.8` / `PHP 5.2.4` (`/phpinfo.php`, `/phpMyAdmin/`, método `TRACE` habilitado).
+En esta edición final (**v1.0**), se ha completado de forma íntegra y reproducible el ciclo completo definido en **NIST SP 800-115**: **Entorno Aislado (Fase 0)**, **Reconocimiento Activo (Fase 1)**, **Análisis de Vulnerabilidades (Fase 2)**, **Explotación (Fase 3)** y **Escalada de Privilegios y Post-Explotación (Fase 4)**. Partiendo exclusivamente de la dirección IP del objetivo, se identificaron **25 puertos TCP abiertos** con servicios severamente desactualizados y configuraciones inseguras por defecto. El análisis mediante **Nmap NSE (`--script vuln`)**, **Nikto 2.6.1** y **Exploit-DB (`searchsploit`)** identificó múltiples brechas críticas, validándose empíricamente **tres vulnerabilidades remotas distintas** junto con una **escalada de privilegios local**:
 
-Las secciones **5 (Explotación)** y **6 (Escalada de privilegios y post-explotación)** recogen el análisis técnico detallado de los vectores priorizados y dejan habilitados los apartados de **validación reproducible** para incorporar las evidencias prácticas que el equipo ejecute manualmente dentro del laboratorio antes del cierre definitivo del entregable. El **Plan de Mitigación (Sección 7)** proporciona acciones concretas, priorizadas por riesgo, para corregir cada brecha identificada.
+1. **Acceso inicial con privilegios elevados vía `vsftpd 2.3.4` (`21/tcp`, `CVE-2011-2523`, CVSS v3 `9.8`):** establecimiento de sesión **Meterpreter** como `root` (`hallazgo1.log`).
+2. **Ejecución remota vía `Samba 3.0.20` (`445/tcp`, `CVE-2007-2447`, `CWE-78`):** obtención de consola remota directa como `uid=0(root)` (`hallazgo2.log`).
+3. **Acceso inicial sin privilegios vía `distccd v1` (`3632/tcp`, `CVE-2004-2687`, CVSS v2 `9.3`) y escalada local SUID (`T1548.001`):** intrusión inicial bajo la cuenta limitada `uid=1(daemon)` y posterior elevación a **`euid=0(root)`** mediante un binario del sistema con permiso **SUID** asignado indebidamente (`/usr/bin/nmap`), demostrando el compromiso completo del activo y su alcance sobre procesos, puertos y ficheros restringidos (`escalada_local.log`, `escalada_root.log` y `escalada_post.log`).
+
+El **Plan de Mitigación (Sección 7)** proporciona medidas correctivas concretas y reglas de detección defensiva (Blue Team) priorizadas por criticidad para cada hallazgo verificado.
 
 > [!NOTE]
 > **Política de Cero Credenciales:** Todas las evidencias almacenadas y referenciadas en este informe han sido auditadas automáticamente mediante `scripts/sanitize_check.py`, sustituyendo cualquier cadena sensible en banners por `[REDACTED]`.
@@ -103,7 +107,7 @@ La auditoría sigue estrictamente la guía **NIST SP 800-115**, estructurada en 
 2. **Ejecución (*Discovery & Attack*):**
    - *Recolección de información (Footprinting/Fingerprinting):* descubrimiento de host, enumeración exhaustiva de puertos TCP, identificación de versiones y análisis de banners.
    - *Análisis de vulnerabilidades:* correlación de versiones con bases de datos públicas (NVD, Exploit-DB, CISA KEV) y validación automática mediante scripts NSE y Nikto.
-   - *Validación controlada, escalada de privilegios y post-explotación:* fases pendientes de validación manual reproducible por el equipo en el laboratorio.
+   - *Validación controlada, escalada de privilegios y post-explotación:* confirmación empírica en laboratorio de tres accesos no autorizados independientes (`vsftpd`, `Samba`, `distccd`), escalada local SUID (`daemon -> root`) y evaluación de alcance en post-explotación sin exfiltración de secretos.
 3. **Post-Ejecución (*Reporting*):** análisis del riesgo técnico y de negocio, mapeo completo a **MITRE ATT&CK**, diseño del **Plan de Mitigación** y emisión del presente informe técnico con anexos reproducibles.
 
 ![Cadena de ataque end-to-end bajo NIST SP 800-115 y MITRE ATT&CK](evidencias/diagramas/attack_chain_mitre.svg)
@@ -118,9 +122,9 @@ Cada actividad ejecutada y planificada se asocia a su táctica y técnica oficia
 | **Reconocimiento** | `TA0043` Reconnaissance | `T1592.002` | *Gather Victim Host Information: Software* — Obtención de banners FTP, HTTP, SSH, SMB y MySQL. |
 | **Reconocimiento** | `TA0007` Discovery | `T1046` | *Network Service Discovery* — Escaneo completo de los 65.535 puertos TCP (`-p-`). |
 | **Acceso Inicial** | `TA0001` Initial Access | `T1190` | *Exploit Public-Facing Application* — Análisis de servicios de red/web expuestos con RCE o puertas traseras. |
-| **Ejecución** | `TA0002` Execution | `T1059.004` | *Command and Scripting Interpreter: Unix Shell* — Validación de ejecución en entorno Unix *(Fase 3)*. |
-| **Escalada Priv.** | `TA0004` Privilege Escalation | `T1548.001` | *Abuse Elevation Control Mechanism: Setuid and Setgid* — Análisis de binarios SUID en espacio de usuario *(Fase 4)*. |
-| **Post-Explotación** | `TA0007` Discovery / `TA0009` Collection | `T1082` / `T1005` | *System Information Discovery* / *Data from Local System* — Verificación de alcance sin extracción de secretos *(Fase 4)*. |
+| **Ejecución** | `TA0002` Execution | `T1059.004` | *Command and Scripting Interpreter: Unix Shell* — Sesiones remotas validadas (`Meterpreter` y shell Unix). |
+| **Escalada Priv.** | `TA0004` Privilege Escalation | `T1548.001` | *Abuse Elevation Control Mechanism: Setuid and Setgid* — Elevación `daemon -> euid=0(root)` vía binario SUID. |
+| **Post-Explotación** | `TA0007` Discovery / `TA0009` Collection | `T1082` / `T1005` | *System Information Discovery* / *Data from Local System* — Verificación de alcance redactado como `root`. |
 
 ### 3.3. Inventario de Herramientas y Versiones
 
@@ -211,10 +215,10 @@ A partir de las evidencias obtenidas en las Fases 1 y 2, se priorizan los hallaz
 
 | ID | Servicio / Puerto | CVE | CWE | CVSS (Base) | CISA KEV | Técnica MITRE ATT&CK | Estado de Validación |
 | :---: | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **H-01** | `distccd v1` (`3632/tcp`) | `CVE-2004-2687` | `CWE-78` | **9.3** *(v2 High)* | No | `TA0001` / `T1190`, `T1059.004` | Detectado NSE (`uid=1(daemon)`); PoC manual pendiente |
-| **H-02** | `vsftpd 2.3.4` (`21/tcp`) | `CVE-2011-2523` | `CWE-506` | **9.8** *(v3 Critical)* / **10.0** *(v2)* | No | `TA0001` / `T1190`, `T1059.004` | Detectado NSE (`uid=0(root)`); PoC manual pendiente |
-| **H-03** | `Samba 3.0.20` (`139,445/tcp`) | `CVE-2007-2447` | `CWE-78` | **6.0** *(v2)* / **9.8** *(v3 ref. RCE)* | No | `TA0001` / `T1210`, `T1059.004` | Correlacionado SearchSploit; PoC manual pendiente |
-| **H-04** | `UnrealIRCd 3.2.8.1` (`6667/tcp`) | `CVE-2010-2075` | `CWE-506` | **7.5** *(v2)* / **9.8** *(v3 est.)* | No | `TA0001` / `T1190`, `T1059.004` | Detectado NSE (`trojaned`); PoC manual pendiente |
+| **H-01** | `distccd v1` (`3632/tcp`) | `CVE-2004-2687` | `CWE-78` | **9.3** *(v2 High)* | No | `TA0001` / `T1190`, `T1059.004` | **Validado** (`uid=1(daemon)`, `escalada_local/root.log`) |
+| **H-02** | `vsftpd 2.3.4` (`21/tcp`) | `CVE-2011-2523` | `CWE-506` | **9.8** *(v3 Critical)* / **10.0** *(v2)* | No | `TA0001` / `T1190`, `T1059.004` | **Validado** (`Meterpreter root`, `hallazgo1.log`) |
+| **H-03** | `Samba 3.0.20` (`139,445/tcp`) | `CVE-2007-2447` | `CWE-78` | **6.0** *(v2)* / **9.8** *(v3 ref. RCE)* | No | `TA0001` / `T1210`, `T1059.004` | **Validado** (`uid=0(root)`, `hallazgo2.log`) |
+| **H-04** | `UnrealIRCd 3.2.8.1` (`6667/tcp`) | `CVE-2010-2075` | `CWE-506` | **7.5** *(v2)* / **9.8** *(v3 est.)* | No | `TA0001` / `T1190`, `T1059.004` | Detectado NSE (`trojaned`); documentado para mitigación |
 | **H-05** | `ingreslock` (`1524/tcp`) | *N/A (Configuración)* | `CWE-306` / `CWE-284` | **9.8** *(Crítica)* | N/A | `TA0001` / `T1133` | Detectado en banner Nmap (`root@metasploitable`) |
 | **H-06** | `GNU Java RMI` (`1099/tcp`) | *N/A (Config. insegura)* | `CWE-502` / `CWE-94` | **9.8** *(Crítica)* | N/A | `TA0001` / `T1190` | Detectado por `rmi-vuln-classloader` |
 | **H-07** | `Apache 2.2.8` / `PHP 5.2.4` (`80/tcp`) | `CVE-2003-1418`, `CVE-1999-0678` | `CWE-548`, `CWE-552`, `CWE-693` | **5.3–7.5** *(Media/Alta)* | No | `TA0043` / `T1592`, `T1595.002` | Validado por Nikto 2.6.1 (31 ítems) |
@@ -222,65 +226,66 @@ A partir de las evidencias obtenidas en las Fases 1 y 2, se priorizan los hallaz
 
 ---
 
-### 5.2. Fichas Técnicas de Vulnerabilidades y Espacios de Validación (Fase 3)
+### 5.2. Fichas Técnicas y Evidencias de Validación (Fase 3)
 
-> [!WARNING]
-> **Nota de estado (Borrador v0.8):** Las fichas siguientes detallan la causa raíz técnica, componente afectado, taxonomía e impacto de los cuatro vectores principales identificados en las Fases 1 y 2. Los apartados de **Prueba de Concepto y Pasos de Reproducción** quedan preparados para incorporar las sesiones grabadas manualmente por el equipo (`evidencias/03_explotacion/`) antes de la entrega final.
+Durante la Fase 3 se validaron empíricamente **tres vulnerabilidades críticas distintas** en `172.28.0.10` desde la estación atacante `pai5-attacker` (`172.28.0.20`), todas ellas sin necesidad de credenciales previas y grabadas íntegramente mediante `script -f` en `evidencias/03_explotacion/` y `evidencias/04_escalada_post/`.
 
-#### Hallazgo H-01 — Ejecución Remota de Comandos en Demonio de Compilación Distribuida (`distccd v1`)
-- **Componente afectado:** Servicio `distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))` escuchando en `3632/tcp` con parámetro `--allow 0.0.0.0/0` bajo el usuario `daemon`.
-- **Clasificación:** `CVE-2004-2687` · `CWE-78` (*OS Command Injection*) · **CVSS v2: 9.3 (Alta)** `(AV:N/AC:M/Au:N/C:C/I:C/A:C)` · **MITRE ATT&CK:** `TA0001` (`T1190`) y `TA0002` (`T1059.004`).
-- **Descripción técnica:** `distccd` recibe trabajos de compilación a través de la red sin mecanismos de autenticación ni validación estricta de los comandos enviados cuando se configura con listas de control permisivas (`0.0.0.0/0`). Esto permite que cualquier equipo con visibilidad de red solicite la ejecución de comandos del sistema bajo el contexto del usuario sin privilegios `daemon`.
-- **Impacto:** Compromiso inicial del sistema (*Initial Access*) sin credenciales previas, exponiendo el sistema de archivos local, la red interna y sirviendo como punto de apoyo para una escalada de privilegios local.
-- **Prueba de concepto y reproducción (Equipo ST3):**  
-  *[PENDIENTE: insertar aquí la captura `.png` y los pasos reproducibles registrados en `evidencias/03_explotacion/` demostrando la sesión inicial obtenida bajo cuenta no privilegiada (`id` / `whoami`).]*
-
-#### Hallazgo H-02 — Puerta Trasera en Servidor FTP (`vsftpd 2.3.4`)
+#### Hallazgo H-02 — Puerta Trasera en Servidor FTP (`vsftpd 2.3.4`) — Validación 1
 - **Componente afectado:** Demonio FTP `vsftpd 2.3.4` escuchando en `21/tcp` (iniciado vía `xinetd` como `root`, con login anónimo habilitado).
 - **Clasificación:** `CVE-2011-2523` · `CWE-506` (*Embedded Malicious Code*) · **CVSS v3.1: 9.8 (Crítica)** / **CVSS v2: 10.0** · **MITRE ATT&CK:** `TA0001` (`T1190`) y `TA0002` (`T1059.004`).
-- **Descripción técnica:** En julio de 2011, el código fuente distribuido de `vsftpd 2.3.4` fue comprometido mediante la inserción de código malicioso en el manejador de autenticación (`str.c` / `sysdeputil.c`). Ante una secuencia específica durante el inicio de sesión, el binario abre un socket de escucha sin autenticación en el puerto `6200/tcp` ligado a un intérprete de comandos del sistema.
-- **Impacto:** Pérdida total de confidencialidad, integridad y disponibilidad del servidor al exponer ejecución directa con privilegios de administrador (`root`).
-- **Prueba de concepto y reproducción (Equipo ST3):**  
-  *[PENDIENTE: insertar aquí la captura `.png` y los pasos reproducibles registrados en `evidencias/03_explotacion/` para esta segunda vulnerabilidad.]*
+- **Descripción técnica:** La distribución afectada de `vsftpd 2.3.4` contenía código malicioso introducido en el manejador de autenticación que habilita ejecución remota de comandos con los privilegios del demonio cuando se dispara la secuencia anómala de inicio de sesión.
+- **Impacto:** Compromiso total e inmediato del host objetivo (`uid=0 / root`), exponiendo el sistema de archivos raíz completo.
+- **Prueba de concepto y reproducción (`evidencias/03_explotacion/hallazgo1.log`):**  
+  Tras verificar en Fase 2 el banner `220 (vsFTPd 2.3.4)` en `172.28.0.10:21`, se empleó Metasploit Framework (`6.5.9-dev`) configurando los parámetros de red del laboratorio aislado (`RHOSTS=172.28.0.10`, `RPORT=21`, `LHOST=172.28.0.20`, `LPORT=4444`). La verificación automática confirmó la presencia del servicio vulnerable y estableció **`Meterpreter session 1 opened (172.28.0.20:4444 -> 172.28.0.10:60616)`**, confirmando posteriormente con `getuid`, `sysinfo`, `pwd` y `ls` el control como **`Server username: root`** sobre `Computer: metasploitable` (`Ubuntu 8.04`).
 
-#### Hallazgo H-03 — Inyección de Comandos en Resolución de Nombres de Usuario (`Samba 3.0.20-Debian`)
-- **Componente afectado:** Servicio `smbd 3.0.20-Debian` en `139/tcp` y `445/tcp`, con firma SMB deshabilitada y recursos compartidos accesibles de forma anónima.
-- **Clasificación:** `CVE-2007-2447` · `CWE-78` (*OS Command Injection*) · **CVSS v2: 6.0 (Media)** *(impacto RCE crítico sin autenticación si `username map script` está activo)* · **MITRE ATT&CK:** `TA0001` (`T1210` *Exploitation of Remote Services*) y `TA0002` (`T1059.004`).
-- **Descripción técnica:** Las versiones `3.0.0` a `3.0.25rc3` de Samba no sanean los metacaracteres de shell en los nombres de usuario pasados al parámetro `username map script` dentro de `smb.conf`, pasando la entrada sin filtrar a `/bin/sh` durante la negociación de sesión MS-RPC.
-- **Impacto:** Ejecución remota de código en el contexto del servicio `smbd` (habitualmente `root`), permitiendo compromiso completo del servidor y acceso a ficheros compartidos (`opt`, `tmp`).
-- **Prueba de concepto y reproducción (Equipo ST3):**  
-  *[PENDIENTE (opcional/complementario): insertar captura y registro en `evidencias/03_explotacion/` si el equipo selecciona este tercer vector.]*
+![Validación H-02: sesión Meterpreter root en vsftpd 2.3.4](evidencias/capturas/06_explotacion_vsftpd_meterpreter.png)
 
-#### Hallazgo H-04 — Puerta Trasera en Servidor IRC (`UnrealIRCd 3.2.8.1`) y Servicios Sin Autenticación (`1524/tcp`, `1099/tcp`)
+#### Hallazgo H-03 — Inyección de Comandos en Resolución de Nombres (`Samba 3.0.20-Debian`) — Validación 2
+- **Componente afectado:** Servicio `smbd 3.0.20-Debian` en `139/tcp` y `445/tcp`, con firma SMB deshabilitada y acceso anónimo a recursos compartidos.
+- **Clasificación:** `CVE-2007-2447` · `CWE-78` (*OS Command Injection*) · **CVSS v2: 6.0 (Media)** *(impacto RCE crítico sin autenticación con `username map script` activo)* · **MITRE ATT&CK:** `TA0001` (`T1210` *Exploitation of Remote Services*) y `TA0002` (`T1059.004`).
+- **Descripción técnica:** Las versiones `3.0.0` a `3.0.25rc3` de Samba pasan sin saneamiento metacaracteres de shell presentes en el campo de nombre de usuario hacia `/etc/samba/scripts/mapusers.sh` mediante `/bin/sh` durante la negociación MS-RPC.
+- **Impacto:** Ejecución remota de código bajo la identidad del servicio `smbd` (`root`), permitiendo toma de control total sin autenticación previa.
+- **Prueba de concepto y reproducción (`evidencias/03_explotacion/hallazgo2.log`):**  
+  Configurado el módulo específico de Samba para `RHOSTS=172.28.0.10`, `RPORT=445`, `LHOST=172.28.0.20` y `LPORT=4444`, se obtuvo **`Command shell session 1 opened (172.28.0.20:4444 -> 172.28.0.10:56720)`**. La ejecución de `id`, `whoami`, `hostname` y `uname -a` acreditó **`uid=0(root) gid=0(root)`** en `metasploitable`.
+
+![Validación H-03: shell remota root en Samba 3.0.20](evidencias/capturas/07_explotacion_samba_root.png)
+
+#### Hallazgo H-01 — Ejecución Remota en Demonio de Compilación (`distccd v1`) — Validación 3 (Acceso Inicial Sin Privilegios)
+- **Componente afectado:** Servicio `distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))` escuchando en `3632/tcp` con parámetro `--allow 0.0.0.0/0` bajo el usuario `daemon`.
+- **Clasificación:** `CVE-2004-2687` · `CWE-78` (*OS Command Injection*) · **CVSS v2: 9.3 (Alta)** `(AV:N/AC:M/Au:N/C:C/I:C/A:C)` · **MITRE ATT&CK:** `TA0001` (`T1190`) y `TA0002` (`T1059.004`).
+- **Descripción técnica:** `distccd` acepta trabajos de compilación sin autenticación ni validación cuando permite conexiones abiertas (`0.0.0.0/0`), posibilitando la ejecución arbitraria de órdenes bajo el contexto de servicio **`daemon` (`uid=1`)**.
+- **Impacto:** Compromiso inicial del sistema (*Initial Access*) con privilegios limitados, habilitando la enumeración local y el encadenamiento hacia una escalada de privilegios (Sección 6).
+- **Prueba de concepto y reproducción (`evidencias/04_escalada_post/escalada_local.log` y `escalada_root.log`):**  
+  Tras seleccionar el módulo correspondiente contra `172.28.0.10:3632` con sesión reversa hacia `172.28.0.20:4444`, se abrió **`Command shell session 1 opened`** y los comandos `id`, `whoami` y `hostname` verificaron el acceso inicial sin privilegios como **`uid=1(daemon) gid=1(daemon) groups=1(daemon)`** en `metasploitable` (ilustrado junto con la fase de escalada en la Figura de la Sección 6).
+
+#### Hallazgo H-04 — Otros Vectores Críticos Detectados (`UnrealIRCd 3.2.8.1`, `1524/tcp`, `1099/tcp`)
 - **Componente afectado:** `UnrealIRCd 3.2.8.1` (`6667/tcp`), servicio `ingreslock` (`1524/tcp`) y registro `GNU Classpath grmiregistry` (`1099/tcp`).
-- **Clasificación:** `CVE-2010-2075` (`CWE-506`, **CVSS v2: 7.5**); `CWE-306` (*Missing Authentication for Critical Function*) para `1524/tcp`; `CWE-502` / `CWE-94` para `1099/tcp` · **MITRE ATT&CK:** `TA0001` (`T1190` / `T1133`).
-- **Descripción técnica:** `UnrealIRCd 3.2.8.1` incorpora una puerta trasera en la descarga afectada que ejecuta comandos arbitrarios al recibir una cabecera concreta en el canal de control. Adicionalmente, el puerto `1524/tcp` responde directamente con un intérprete administrativo sin requerir autenticación previa y el puerto `1099/tcp` permite carga remota de clases Java.
-- **Impacto:** Riesgo extremo de toma de control inmediata del sistema por cualquier actor con acceso al segmento de red.
+- **Clasificación:** `CVE-2010-2075` (`CWE-506`, **CVSS v2: 7.5**); `CWE-306` para `1524/tcp`; `CWE-502` / `CWE-94` para `1099/tcp` · **MITRE ATT&CK:** `TA0001` (`T1190` / `T1133`).
+- **Descripción técnica e impacto:** Identificados y confirmados en Fase 2 (`01_nmap_vuln.log`), representan vías adicionales de compromiso directo sin autenticación que se incorporan íntegramente al plan de remediación (Sección 7).
 
 ---
 
 ## 6. Escalada de Privilegios y Post-Explotación
 
-### 6.1. Análisis de Vectores Locales en Entornos Contenerizados
+### 6.1. Escalada Local desde Cuenta No Privilegiada (`daemon -> root`)
 
-Dentro de la cadena metodológica de **NIST SP 800-115**, cuando el acceso inicial se obtiene bajo una cuenta de servicio de bajos privilegios (como `daemon` en **H-01** o `www-data` en un vector web), el Red Team debe evaluar qué debilidades locales permiten elevar privilegios hasta `root` (`uid=0`):
+Partiendo del acceso inicial no privilegiado obtenido mediante **H-01 (`distccd`, `uid=1(daemon)`)** —registrado de principio a fin en `evidencias/04_escalada_post/escalada_root.log`—, el equipo evaluó vectores locales en espacio de usuario dentro de `pai5-target` (al compartirse el kernel moderno `7.3.6-arch1-2` del anfitrión Docker):
 
-1. **Debilidades aplicables en espacio de usuario:** dado que `pai5-target` comparte el kernel moderno del equipo anfitrión (`7.3.6-arch1-1`), la auditoría de escalada local debe centrarse en configuraciones erróneas dentro del sistema de ficheros del contenedor:
-   - **Binarios con bit SUID/SGID asignado indebidamente** (`CWE-250` *Execution with Unnecessary Privileges* / `CWE-732` *Incorrect Permission Assignment for Critical Resource* — **MITRE ATT&CK `TA0004` · `T1548.001`**).
-   - **Permisos débiles en scripts ejecutados por `cron` o servicios de arranque** (`CWE-732` — **MITRE ATT&CK `T1053.003`**).
-   - **Reglas permisivas en `sudo`** o ficheros sensibles de sistema legibles por cuentas de servicio (`CWE-269`).
+1. **Enumeración de privilegios locales:** la búsqueda de ficheros con bit **SUID** activo (`find / -perm -4000 -type f 2>/dev/null`) identificó, entre otras utilidades estándar, el binario **`/usr/bin/nmap`** (correspondiente a **Nmap v4.53**) configurado con permisos SUID de propietario `root`.
+2. **Causa raíz (`CWE-250` / `CWE-732`):** las versiones heredadas de Nmap anteriores a la 5.20 incluían un modo interactivo (`--interactive`) capaz de invocar un intérprete de órdenes del sistema (`!sh`). Al poseer el binario el bit **SUID root**, cualquier usuario local sin privilegios hereda el identificador efectivo de administrador al abrir dicha sub-shell.
+3. **Verificación de escalada (`MITRE ATT&CK TA0004 · T1548.001`):** tras invocar el modo interactivo de `/usr/bin/nmap` desde la sesión `daemon` y ejecutar `!sh`, las comprobaciones `id` y `whoami` confirmaron el paso efectivo a **`uid=1(daemon) gid=1(daemon) euid=0(root) groups=1(daemon)`** y **`root`**, demostrando la capacidad de lectura inmediata sobre ficheros restringidos del sistema (`/etc/shadow`) y la persistencia temporal de permisos elevados (`euid=0(root)`).
 
-- **Evidencia reproducible de escalada (Equipo ST3):**  
-  *[PENDIENTE: insertar aquí la captura `.png` y el registro de `evidencias/04_escalada_post/` mostrando la transición desde la cuenta no privilegiada (`id` inicial) hasta `uid=0(root)` / `euid=0(root)`.]*
+![Escalada local SUID desde daemon a root vía Nmap 4.53](evidencias/capturas/08_escalada_distcc_suid_root.png)
 
-### 6.2. Política de Cero Credenciales y Evidencias de Alcance
+### 6.2. Evaluación de Alcance en Post-Explotación y Política de Cero Credenciales
 
-En fase de post-explotación (**MITRE ATT&CK `TA0007` · `T1082` *System Information Discovery* y `TA0009` · `T1005` *Data from Local System***), el objetivo de la auditoría es demostrar el **impacto efectivo** obtenido sin causar indisponibilidad ni exfiltrar secretos reales:
-- Confirmación de identidad privilegiada (`id`, `whoami`, `hostname`), configuración de interfaces internas y listado de servicios críticos accesibles.
-- Verificación de capacidad de lectura sobre recursos restringidos mediante recuento de líneas o metadatos, **redactando obligatoriamente como `[REDACTED]` cualquier contraseña, token o hash de `/etc/shadow`**.
+Con el fin de cuantificar el alcance real tras obtener control total (`uid=0(root)`), se documentó en `evidencias/04_escalada_post/escalada_post.log` (**MITRE ATT&CK `TA0007` · `T1082`, `T1005` y `T1049`**) el acceso efectivo a los recursos críticos del activo objetivo:
 
-- **Evidencia de alcance post-explotación (Equipo ST3):**  
-  *[PENDIENTE: insertar captura `.png` y resumen redactado de `evidencias/04_escalada_post/` validando que `scripts/sanitize_check.py` devuelve `exit 0`.]*
+- **Control del directorio administrativo (`/root`):** enumeración completa de ficheros de configuración, registros (`vnc.log`), claves y scripts internos (`reset_logs.sh`, `.rhosts`, `.ssh`, `.vnc`).
+- **Visibilidad de procesos y superficie de red interna (`ps aux`, `netstat -tulpn`):** confirmación de 25+ servicios activos vinculados a `0.0.0.0` (Apache, Samba, Postfix, MySQL, PostgreSQL, UnrealIRCd, Java RMI, Ruby DRb, DistCC, OpenSSH, xinetd) y comprobación del proceso hijo de la sesión remota activa.
+- **Acceso a almacén de cuentas (`/etc/passwd` y `/etc/shadow`):** verificada la capacidad de lectura completa sobre los ficheros de identidad y autenticación del sistema. En estricto cumplimiento de las normas del entregable, **todos los hashes de contraseña y mensajes de credenciales por defecto fueron sustituidos por `[REDACTED]`** y validados mediante `scripts/sanitize_check.py` (`exit 0`, **0 fugas detectadas**).
+
+![Alcance de post-explotación redactado en 172.28.0.10](evidencias/capturas/09_post_explotacion_alcance.png)
 
 ---
 
@@ -310,11 +315,11 @@ Con el fin de reforzar la capacidad de detección temprana en el **SOC / Blue Te
 
 ## 8. Conclusiones
 
-La evaluación de seguridad ejecutada hasta la fase actual (**v0.8**) demuestra que la metodología **NIST SP 800-115** aplicada sobre un **laboratorio contenerizado aislado (`internal: true`)** permite reproducir de forma segura, controlada y verificable las fases iniciales de una auditoría Red Team sin comprometer la seguridad de redes externas.
+La evaluación de seguridad ejecutada de principio a fin (**v1.0**) demuestra que la metodología **NIST SP 800-115** aplicada sobre un **laboratorio contenerizado aislado (`internal: true`)** permite reproducir de forma segura, controlada y trazable todo el ciclo de una auditoría Red Team —desde el reconocimiento inicial en caja negra hasta la escalada a administrador y evaluación de alcance— sin exponer sistemas ni redes externas.
 
-El sistema evaluado presenta un **nivel de riesgo Crítico**: combina servicios obsoletos fuera de soporte con puertas traseras conocidas (`vsftpd 2.3.4`, `UnrealIRCd 3.2.8.1`), exposición directa de intérpretes de comandos sin autenticación (`distccd`, `ingreslock 1524/tcp`), configuraciones anónimas en Samba y FTP, debilidades criptográficas TLS (`POODLE`, `Logjam`, `CCS Injection`) y un entorno web con fuga de información técnica y paneles administrativos accesibles.
+El sistema evaluado presenta un **nivel de riesgo Crítico**: combina servicios obsoletos fuera de soporte con puertas traseras conocidas (`vsftpd 2.3.4`, `UnrealIRCd 3.2.8.1`), ejecución remota sin autenticación en demonios heredados (`Samba 3.0.20`, `distccd v1`, `ingreslock 1524/tcp`), configuraciones SUID inseguras en espacio de usuario (`/usr/bin/nmap`) que permiten elevar de `daemon` a `euid=0(root)`, debilidades criptográficas TLS (`POODLE`, `Logjam`, `CCS Injection`) y un entorno web con fuga de información técnica y paneles administrativos accesibles.
 
-La integración de la remediación priorizada (Sección 7) —centrada en la eliminación de servicios heredados, actualización y parcheado, segmentación de red mediante cortafuegos, mínimo privilegio en espacio de usuario y endurecimiento criptográfico— reducirá de manera drástica la superficie de ataque. Una vez el equipo incorpore las pruebas de concepto reproducibles de las **Fases 3 y 4** en los espacios habilitados, el informe quedará listo para su compilación final (**v1.0**) y empaquetado en `PAI5-ST3.zip`.
+La aplicación inmediata del plan de remediación priorizado (Sección 7) —eliminación de servicios heredados, actualización y parcheado, segmentación mediante cortafuegos, retirada de permisos SUID innecesarios y endurecimiento TLS/HTTP— junto con la telemetría defensiva propuesta para el Blue Team mitigará de forma integral la superficie de ataque identificada.
 
 ---
 
@@ -351,9 +356,9 @@ La integración de la remediación priorizada (Sección 7) —centrada en la eli
 | **Evidencias Fase 0** | `evidencias/00_entorno/01_docker_lab.log`, `02_network_isolation.log`, `03_tool_versions.log` | Salidas de `docker compose ps`, `docker network inspect` (`"Internal": true`), pruebas de aislamiento y versiones. |
 | **Evidencias Fase 1** | `evidencias/01_reconocimiento/01_host_discovery.log`, `02_nmap_full.log`, `03_banners_servicios.log`, `nmap_full.{nmap,xml,gnmap}` | Registro íntegro del reconocimiento de los 65.535 puertos TCP y banners de servicios. |
 | **Evidencias Fase 2** | `evidencias/02_vulnerabilidades/01_nmap_vuln.log`, `nmap_vuln.xml`, `02_nikto_http.txt`, `03_searchsploit.log` | Salidas brutas completas de Nmap NSE `vuln`, Nikto 2.6.1 y SearchSploit. |
-| **Evidencias Fase 3** | `evidencias/03_explotacion/` *(en progreso por el equipo)* | Carpeta reservada para las grabaciones reproducibles de explotación de al menos 2 vulnerabilidades. |
-| **Evidencias Fase 4** | `evidencias/04_escalada_post/` *(en progreso por el equipo)* | Carpeta reservada para la evidencia de escalada a `root` y alcance post-explotación redactado. |
-| **Capturas Visuales** | `evidencias/capturas/01_entorno_aislamiento.png` .. `05_catalogo_searchsploit.png` | Capturas de terminal generadas directamente desde los logs reales de las Fases 0–2. |
+| **Evidencias Fase 3** | `evidencias/03_explotacion/hallazgo1.log`, `hallazgo2.log` | Grabaciones de explotación reproducible de `vsftpd 2.3.4` (Meterpreter `root`) y `Samba 3.0.20` (shell `root`). |
+| **Evidencias Fase 4** | `evidencias/04_escalada_post/escalada_local.log`, `escalada_root.log`, `escalada_post.log` | Acceso `distccd` (`daemon`), escalada local SUID a `euid=0(root)` y alcance post-explotación redactado. |
+| **Capturas Visuales** | `evidencias/capturas/01_entorno_aislamiento.png` .. `09_post_explotacion_alcance.png` | 9 capturas PNG de terminal generadas directamente desde los logs reales y auditadas por `sanitize_check.py`. |
 | **Diagramas** | `evidencias/diagramas/lab_architecture.svg`, `attack_chain_mitre.svg` | Diagramas vectoriales de arquitectura del laboratorio y cadena metodológica. |
 
 ### Anexo B — Extracto de Salida de Aislamiento y Verificación (`02_network_isolation.log`)
